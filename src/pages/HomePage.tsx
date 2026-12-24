@@ -1,0 +1,118 @@
+import React, { useState } from 'react';
+import { PartBadge } from '../components/PartBadge';
+import { useApp } from '../context/AppContext';
+import { formatDateRu, getUpcomingServices, isServiceNew } from '../domain/chords';
+import type { UserRef } from '../types/models';
+
+function FieldBox({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="fr" style={{ margin: '8px 0 0', padding: '8px 12px' }}>
+      <div className="m">{label}</div>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+function PeopleLines({ list }: { list: UserRef[] | undefined }) {
+  if (!list || !list.length) return <>—</>;
+  return (
+    <>
+      {list.map((p, idx) => (
+        <React.Fragment key={`${p.id}-${idx}`}>
+          {idx > 0 && <br />}
+          {p.name}
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
+export function HomePage() {
+  const { me, services, markServiceSeen } = useApp();
+  const [openId, setOpenId] = useState<string | null | undefined>(undefined);
+
+  const upcoming = getUpcomingServices(me, services);
+  const effectiveOpenId = openId === undefined ? (upcoming[0]?.id ?? null) : openId;
+
+  return (
+    <div>
+      <h2 style={{ marginBottom: 6 }}>Служения на ближайшие 2 недели</h2>
+      {!upcoming.length ? (
+        <p className="m">На ближайшие 14 дней служений нет.</p>
+      ) : (
+        upcoming.map((s) => {
+          const isOpen = s.id === effectiveOpenId;
+          const isNew = isServiceNew(me, s);
+          return (
+            <React.Fragment key={s.id}>
+              {isNew && (
+                <div className="svflag" data-sid={s.id}>
+                  <button
+                    type="button"
+                    className="flagb"
+                    data-a="seen"
+                    data-v={s.id}
+                    onClick={() => markServiceSeen(s.id)}
+                  >
+                    в служении есть изменения
+                  </button>
+                </div>
+              )}
+              <div className={`acc${isOpen ? ' open' : ''}`}>
+                <div
+                  className="acc-h"
+                  data-a="accd"
+                  data-v={s.id}
+                  onClick={() => {
+                    setOpenId(isOpen ? null : s.id);
+                    markServiceSeen(s.id);
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: 17 }}>{s.title}</div>
+                    <div className="m">{s.host ? s.host.name : '—'}</div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <PartBadge service={s} />
+                    <div className="acc-d">{formatDateRu(s.date)}</div>
+                  </div>
+                </div>
+                <div className="acc-b">
+                  <div className="acc-i">
+                    <div>
+                      <FieldBox label="Певцы / левиты">
+                        <PeopleLines list={s.singers} />
+                      </FieldBox>
+                      <FieldBox label="Музыканты">
+                        <PeopleLines list={s.musicians} />
+                      </FieldBox>
+                      {(s.extra || []).map((ex, i) => (
+                        <FieldBox key={`${ex.role}-${i}`} label={ex.role}>
+                          <PeopleLines list={ex.people} />
+                        </FieldBox>
+                      ))}
+                      <FieldBox label="Песни">
+                        {s.songs && s.songs.length ? (
+                          s.songs.map((z, i) => (
+                            <React.Fragment key={`${z.id}-${i}`}>
+                              {i > 0 && <br />}
+                              {z.title}
+                              {z.key ? ` — ${z.key}` : ''}
+                            </React.Fragment>
+                          ))
+                        ) : (
+                          '—'
+                        )}
+                      </FieldBox>
+                      <FieldBox label="Комментарии">{s.comment || '—'}</FieldBox>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </React.Fragment>
+          );
+        })
+      )}
+    </div>
+  );
+}

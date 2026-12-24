@@ -1,0 +1,37 @@
+{
+  "name": "worship-app",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Прославление — приложение для команды прославления: песни с аккордами, служения, пользователи и роли (Vite + React + TypeScript + Vercel / Node)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "node dev-server.js",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "node dev-server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/run-api-tests.js",
+    "test:e2e": "node test/e2e.js && node test/e2e-roles.js"
+  },
+  "dependencies": {
+    "@vercel/blob": ">=0.27.0",
+    "jspdf": "^2.5.1",
+    "jszip": "^3.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "puppeteer": "^22.0.0",
+    "sass": "^1.77.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}
