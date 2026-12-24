@@ -1,6 +1,12 @@
 name: Build Android APK
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
     inputs:
       server_url:
@@ -8,6 +14,9 @@ on:
         required: false
         default: 'http://46.21.245.64:3000'
         type: string
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -35,14 +44,12 @@ jobs:
           INPUT_URL: ${{ inputs.server_url }}
           VAR_URL: ${{ vars.CAP_SERVER_URL }}
         run: |
-          URL="${INPUT_URL:-$VAR_URL}"
-          if [ -z "$URL" ]; then
-            echo "Укажите server_url при запуске или задайте Repository Variable CAP_SERVER_URL в настройках GitHub." >&2
-            exit 1
-          fi
+          URL="${INPUT_URL:-${VAR_URL:-http://46.21.245.64:3000}}"
           echo "url=$URL" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
         run: npm ci
 
       - name: Build frontend
@@ -64,9 +71,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Prepare APK file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk worship-app.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: worship-app-android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: worship-app.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SERVER_URL: ${{ steps.cfg.outputs.url }}
+        run: |
+          if ! gh release view android-latest >/dev/null 2>&1; then
+            gh release create android-latest --title "Android APK (latest)" --notes "Сервер: ${SERVER_URL}"
+          fi
+          gh release upload android-latest worship-app.apk --clobber
