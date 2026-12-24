@@ -14,9 +14,12 @@
     "start": "node dev-server.js",
     "typecheck": "tsc --noEmit",
     "test": "node test/run-api-tests.js",
-    "test:e2e": "node test/e2e.js && node test/e2e-roles.js"
+    "test:e2e": "node test/e2e.js && node test/e2e-roles.js",
+    "cap:sync": "npx cap sync android"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
     "@vercel/blob": ">=0.27.0",
     "jspdf": "^2.5.1",
     "jszip": "^3.10.1",
@@ -26,6 +29,8 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

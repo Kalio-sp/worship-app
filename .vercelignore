@@ -3,3 +3,6 @@ dev-server.js
 .data
 .env*
 README.md
+android
+.github
+capacitor.config.ts

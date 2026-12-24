@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Modal } from './components/Modal';
@@ -17,6 +19,23 @@ import { UsersPage } from './pages/UsersPage';
 
 function AppShell() {
   const { ready, me, notice, closeNotice } = useApp();
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let handle: { remove: () => Promise<void> } | null = null;
+    void CapApp.addListener('backButton', ({ canGoBack }) => {
+      if (canGoBack && window.location.pathname !== '/') {
+        window.history.back();
+      } else {
+        void CapApp.exitApp();
+      }
+    }).then((h) => {
+      handle = h;
+    });
+    return () => {
+      void handle?.remove();
+    };
+  }, []);
 
   if (!ready) {
     return <>Загрузка…</>;

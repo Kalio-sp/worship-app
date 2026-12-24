@@ -86,3 +86,29 @@ npm run test:e2e                  # сквозные сценарии в бра�
 | `PORT` / `HOST` | порт (по умолчанию `3000`) и адрес прослушивания (по умолчанию `0.0.0.0`) для запуска на VM |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis (опционально; без них на VM используется `.data/db.json`) |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob для MP3 (опционально; без него на VM используется `.data/files/`) |
+
+## iOS (веб-приложение / PWA)
+
+1. Откройте адрес сервера в **Safari** на iPhone/iPad.
+2. Нажмите **Поделиться → На экран «Домой»**.
+3. Приложение появится с иконкой и будет открываться на весь экран без адресной строки Safari.
+   *(Кэширование через Service Worker и флаг `Secure` у cookie включатся автоматически, когда подключите домен с HTTPS.)*
+
+## Android (сборка `.apk` через Capacitor)
+
+Android-приложение работает в режиме WebView к серверу (`CAP_SERVER_URL`), поэтому обновления интерфейса после деплоя на VM появляются на телефонах сразу без переустановки APK. HTTP по IP разрешён (`cleartext: true`).
+
+### Сборка `.apk` в GitHub Actions (без Android Studio)
+
+1. В репозитории GitHub откройте **Settings → Secrets and variables → Actions → Variables** и добавьте переменную `CAP_SERVER_URL` со значением адреса вашей VM (например `http://1.2.3.4:3000`).
+2. Откройте вкладку **Actions → Build Android APK → Run workflow** (URL можно также указать вручную при запуске).
+3. Скачайте готовый `app-debug.apk` из раздела **Artifacts** завершённого запуска.
+
+### Локальная сборка `.apk`
+
+```bash
+npm run build
+CAP_SERVER_URL=http://<IP_ВАШЕЙ_VM>:3000 npm run cap:sync
+cd android && ./gradlew assembleDebug
+# Готовый файл: android/app/build/outputs/apk/debug/app-debug.apk
+```

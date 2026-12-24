@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "functions": { "api/upload.js": { "maxDuration": 30 } },
   "rewrites": [
-    { "source": "/((?!api/|icons/|assets/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|icons/|assets/|manifest\\.webmanifest|sw\\.js).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
