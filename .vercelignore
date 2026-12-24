@@ -6,3 +6,6 @@ README.md
 android
 .github
 capacitor.config.ts
+Dockerfile
+.dockerignore
+docker-compose.yml

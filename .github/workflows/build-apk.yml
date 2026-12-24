@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       server_url:
-        description: 'URL сервера на VM (например http://1.2.3.4:3000 или https://worship.example.com)'
+        description: 'URL сервера на VM (например http://46.21.245.64:3000 или https://worship.example.com)'
         required: false
+        default: 'http://46.21.245.64:3000'
         type: string
 
 jobs:
