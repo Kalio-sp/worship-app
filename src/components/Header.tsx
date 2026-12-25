@@ -24,11 +24,13 @@ export function Header() {
           data-v="home"
           onClick={() => navigate('/')}
         >
-          <span className="logo">
-            <i className="ico ico-note" />
-          </span>
+          <img
+            className="logo-img"
+            src="/icons/logo.png"
+            alt="Praise and Worship"
+          />
           <div>
-            <h1>Прославление</h1>
+            <h1>Praise and Worship</h1>
             <div className="m">Вы вошли как «{me.name || me.email}»</div>
           </div>
         </div>

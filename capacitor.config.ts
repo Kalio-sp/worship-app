@@ -4,7 +4,7 @@ const serverUrl = process.env.CAP_SERVER_URL?.trim();
 
 const config: CapacitorConfig = {
   appId: 'app.worship.list',
-  appName: 'Прославление',
+  appName: 'Praise and Worship',
   webDir: 'dist',
   android: {
     allowMixedContent: true,

@@ -69,6 +69,7 @@ $icons-path:'/icons/';
 }
 .logo{width:36px;height:36px;border-radius:$radius;background:var(--acc);color:var(--on,#fff);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .logo .ico{width:22px;height:22px;vertical-align:0}
+.logo-img{width:40px;height:40px;border-radius:$radius;object-fit:contain;flex:none;display:block}
 
 .sh{font-size:16px;font-weight:600;color:var(--chord);margin:14px 0 4px}
 .sh .m{font-weight:400}

@@ -52,7 +52,14 @@ export function LoginPage() {
   return (
     <form onSubmit={(e) => void handleSubmit(e)}>
       <header>
-        <h1>Прославление</h1>
+        <div className="row" style={{ flexWrap: 'nowrap' }}>
+          <img
+            className="logo-img"
+            src="/icons/logo.png"
+            alt="Praise and Worship"
+          />
+          <h1>Praise and Worship</h1>
+        </div>
       </header>
       <h2 style={{ marginBottom: 12 }}>Вход</h2>
       <label htmlFor="em">Никнейм</label>

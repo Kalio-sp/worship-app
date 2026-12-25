@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Прославление</string>
-    <string name="title_activity_main">Прославление</string>
+    <string name="app_name">Praise and Worship</string>
+    <string name="title_activity_main">Praise and Worship</string>
     <string name="package_name">app.worship.list</string>
     <string name="custom_url_scheme">app.worship.list</string>
 </resources>

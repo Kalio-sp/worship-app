@@ -1,6 +1,6 @@
 {
-  "name": "Прославление",
-  "short_name": "Прославление",
+  "name": "Praise and Worship",
+  "short_name": "Praise and Worship",
   "description": "Приложение для команды прославления: песни с аккордами, служения, команда",
   "lang": "ru",
   "start_url": "/",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fafaf8",
-  "theme_color": "#b5471f",
+  "theme_color": "#7d2531",
   "icons": [
     {
       "src": "/icons/icon-192.png",
