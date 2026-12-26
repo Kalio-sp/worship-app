@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
+import { Dropdown } from '../components/Dropdown';
 import { Modal } from '../components/Modal';
 import { PasswordInput } from '../components/PasswordInput';
 import { ThemePicker } from '../components/ThemePicker';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
 import { getStructList } from '../domain/chords';
-import { cropAvatarToDataUrl } from '../domain/files';
 import {
   ROLES,
   customRoles,
@@ -50,18 +50,12 @@ function splitLines(text: string): string[] {
   );
 }
 
-function SelectOptions({ items, current }: { items: string[]; current?: string }) {
+function buildSelectOptions(items: string[], current?: string) {
   const list = current && !items.includes(current) ? [...items, current] : items;
-  return (
-    <>
-      <option value="">— не выбрано —</option>
-      {list.map((x) => (
-        <option key={x} value={x}>
-          {x}
-        </option>
-      ))}
-    </>
-  );
+  return [
+    { value: '', label: '— не выбрано —' },
+    ...list.map((x) => ({ value: x, label: x })),
+  ];
 }
 
 export function ProfilePage() {
@@ -98,16 +92,6 @@ export function ProfilePage() {
 
   const isMgr = isManager(me);
   const isAdmin = me.role === 'admin';
-
-  const handleAvatarChange = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      const dataUrl = await cropAvatarToDataUrl(file);
-      await writeDoc('update', 'members', me.id, { photo: dataUrl });
-    } catch {
-      /* ignore */
-    }
-  };
 
   const handleSaveProfile = async () => {
     const payload: MemberUpdatePayload = {
@@ -314,23 +298,6 @@ export function ProfilePage() {
   return (
     <div>
       <h2>Личный кабинет</h2>
-      <div className="row" style={{ margin: '12px 0' }}>
-        {me.photo ? (
-          <img className="ava" src={me.photo} alt="" />
-        ) : (
-          <div className="ava" />
-        )}
-        <label className="row" style={{ cursor: 'pointer' }}>
-          <span className="upload-btn">Изменить фото</span>
-          <input
-            id="ph"
-            type="file"
-            accept="image/*"
-            style={{ display: 'none' }}
-            onChange={(e) => void handleAvatarChange(e.target.files?.[0])}
-          />
-        </label>
-      </div>
 
       <label>ID пользователя</label>
       <input value={me.uid || '—'} disabled />
@@ -339,24 +306,26 @@ export function ProfilePage() {
       <input id="nm" value={name} onChange={(e) => setName(e.target.value)} />
 
       <label htmlFor="ct">Город</label>
-      <select
+      <Dropdown
         id="ct"
+        fullWidth
         disabled={!isAdmin}
+        label={city || '— не выбрано —'}
         value={city}
-        onChange={(e) => setCity(e.target.value)}
-      >
-        <SelectOptions items={lists.cities || []} current={city} />
-      </select>
+        options={buildSelectOptions(lists.cities || [], city)}
+        onChange={setCity}
+      />
 
       <label htmlFor="ch">Название Церкви</label>
-      <select
+      <Dropdown
         id="ch"
+        fullWidth
         disabled={!isAdmin}
+        label={church || '— не выбрано —'}
         value={church}
-        onChange={(e) => setChurch(e.target.value)}
-      >
-        <SelectOptions items={lists.churches || []} current={church} />
-      </select>
+        options={buildSelectOptions(lists.churches || [], church)}
+        onChange={setChurch}
+      />
 
       <label>Роль</label>
       <input value={rolesText(me)} disabled />
@@ -496,8 +465,8 @@ export function ProfilePage() {
                     {opts.map(([k, l]) => (
                       <label
                         key={k}
-                        className="row"
-                        style={{ margin: '6px 0', justifyContent: 'flex-start', color: 'var(--fg)' }}
+                        className="row chk-row"
+                        style={{ margin: '6px 0', justifyContent: 'flex-start' }}
                       >
                         <input
                           type="radio"

@@ -224,11 +224,7 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
         >
           {list.length ? (
             list.map((m) => (
-              <label
-                key={m.id}
-                className="row"
-                style={{ margin: '4px 0', color: 'var(--fg)', fontSize: 15 }}
-              >
+              <label key={m.id} className="row chk-row">
                 <input
                   type="checkbox"
                   style={{ width: 'auto', margin: 0 }}

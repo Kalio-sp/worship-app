@@ -7,21 +7,27 @@ export interface DropdownOption {
 }
 
 interface DropdownProps {
+  id?: string;
   label: string;
   value: string;
   options: DropdownOption[];
   onChange: (value: string) => void;
   filterStyle?: boolean;
+  fullWidth?: boolean;
+  disabled?: boolean;
   optionAction?: string;
   className?: string;
 }
 
 export function Dropdown({
+  id,
   label,
   value,
   options,
   onChange,
   filterStyle = false,
+  fullWidth = false,
+  disabled = false,
   optionAction,
   className,
 }: DropdownProps) {
@@ -39,36 +45,46 @@ export function Dropdown({
     return () => document.removeEventListener('click', onDocClick);
   }, [open]);
 
+  useEffect(() => {
+    if (disabled && open) setOpen(false);
+  }, [disabled, open]);
+
   return (
     <div
       ref={rootRef}
-      className={`kd${filterStyle ? ' cf' : ''}${className ? ' ' + className : ''}${open ? ' open' : ''}`}
+      className={`kd${filterStyle ? ' cf' : ''}${fullWidth ? ' full' : ''}${className ? ' ' + className : ''}${open ? ' open' : ''}`}
     >
       <button
+        id={id}
         type="button"
         className="kb"
         data-a="kopen"
-        onClick={() => setOpen((o) => !o)}
+        disabled={disabled}
+        onClick={() => {
+          if (!disabled) setOpen((o) => !o);
+        }}
       >
         <span>{label}</span>
-        <i className="ico ico-chevron-down" />
+        {!disabled && <i className="ico ico-chevron-down" />}
       </button>
-      <div className="kl">
-        {options.map((opt) => (
-          <div
-            key={opt.value}
-            className={`ko${opt.isBase ? ' base' : ''}${opt.value === value ? ' cur' : ''}`}
-            data-a={optionAction}
-            data-v={opt.value}
-            onClick={() => {
-              onChange(opt.value);
-              setOpen(false);
-            }}
-          >
-            {opt.label}
-          </div>
-        ))}
-      </div>
+      {!disabled && (
+        <div className="kl">
+          {options.map((opt) => (
+            <div
+              key={opt.value}
+              className={`ko${opt.isBase ? ' base' : ''}${opt.value === value ? ' cur' : ''}`}
+              data-a={optionAction}
+              data-v={opt.value}
+              onClick={() => {
+                onChange(opt.value);
+                setOpen(false);
+              }}
+            >
+              {opt.label}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

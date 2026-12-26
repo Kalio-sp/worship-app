@@ -26,18 +26,12 @@ type UserModalState =
   | { kind: 'confirmDelete'; id: string }
   | null;
 
-function SelectOptions({ items, current }: { items: string[]; current?: string }) {
+function buildSelectOptions(items: string[], current?: string) {
   const list = current && !items.includes(current) ? [...items, current] : items;
-  return (
-    <>
-      <option value="">— не выбрано —</option>
-      {list.map((x) => (
-        <option key={x} value={x}>
-          {x}
-        </option>
-      ))}
-    </>
-  );
+  return [
+    { value: '', label: '— не выбрано —' },
+    ...list.map((x) => ({ value: x, label: x })),
+  ];
 }
 
 function AddUserModal({ onClose }: { onClose: () => void }) {
@@ -161,33 +155,31 @@ function AddUserModal({ onClose }: { onClose: () => void }) {
       />
 
       <label htmlFor="ac">Город</label>
-      <select
+      <Dropdown
         id="ac"
+        fullWidth
         disabled={isLeader}
+        label={city || '— не выбрано —'}
         value={city}
-        onChange={(e) => setCity(e.target.value)}
-      >
-        <SelectOptions items={lists.cities || []} current={city} />
-      </select>
+        options={buildSelectOptions(lists.cities || [], city)}
+        onChange={setCity}
+      />
 
       <label htmlFor="ah">Название Церкви</label>
-      <select
+      <Dropdown
         id="ah"
+        fullWidth
         disabled={isLeader}
+        label={church || '— не выбрано —'}
         value={church}
-        onChange={(e) => setChurch(e.target.value)}
-      >
-        <SelectOptions items={lists.churches || []} current={church} />
-      </select>
+        options={buildSelectOptions(lists.churches || [], church)}
+        onChange={setChurch}
+      />
 
       <label>Роли * (можно несколько)</label>
       <div style={{ margin: '4px 0 12px' }}>
         {roleChoices.map(([k, label]) => (
-          <label
-            key={k}
-            className="row"
-            style={{ margin: '3px 0', color: 'var(--fg)', fontSize: 15 }}
-          >
+          <label key={k} className="row chk-row">
             <input
               type="checkbox"
               style={{ width: 'auto', margin: 0 }}
@@ -311,33 +303,31 @@ function EditUserModal({
       <input id="mn" value={name} onChange={(e) => setName(e.target.value)} />
 
       <label htmlFor="mc">Город</label>
-      <select
+      <Dropdown
         id="mc"
+        fullWidth
         disabled={!isAdmin}
+        label={city || '— не выбрано —'}
         value={city}
-        onChange={(e) => setCity(e.target.value)}
-      >
-        <SelectOptions items={lists.cities || []} current={city} />
-      </select>
+        options={buildSelectOptions(lists.cities || [], city)}
+        onChange={setCity}
+      />
 
       <label htmlFor="mh">Церковь</label>
-      <select
+      <Dropdown
         id="mh"
+        fullWidth
         disabled={!isAdmin}
+        label={church || '— не выбрано —'}
         value={church}
-        onChange={(e) => setChurch(e.target.value)}
-      >
-        <SelectOptions items={lists.churches || []} current={church} />
-      </select>
+        options={buildSelectOptions(lists.churches || [], church)}
+        onChange={setChurch}
+      />
 
       <label>Роли</label>
       <div style={{ margin: '4px 0 12px' }}>
         {roleChoices.map(([k, label]) => (
-          <label
-            key={k}
-            className="row"
-            style={{ margin: '3px 0', color: 'var(--fg)', fontSize: 15 }}
-          >
+          <label key={k} className="row chk-row">
             <input
               type="checkbox"
               style={{ width: 'auto', margin: 0 }}
