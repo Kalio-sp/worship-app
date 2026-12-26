@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
+import { Dropdown } from '../components/Dropdown';
 import { Modal } from '../components/Modal';
 import { PartBadge } from '../components/PartBadge';
 import { useApp } from '../context/AppContext';
@@ -393,14 +394,45 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
 export function ServicesPage() {
   const { me, members, services, writeDoc } = useApp();
   const [modalState, setModalState] = useState<ServiceModalState>(null);
+  const [hostFilter, setHostFilter] = useState('');
+
+  const allVisibleServices = useMemo(
+    () =>
+      services
+        .filter((s) => isServiceVisible(me, s))
+        .sort((a, b) => (b.created || 0) - (a.created || 0)),
+    [services, me],
+  );
+
+  const hostFilterOptions = useMemo(() => {
+    const map = new Map<string, string>();
+    if (me) {
+      for (const m of membersInScope(me, members, 'host')) {
+        map.set(m.id, m.name || m.email);
+      }
+    }
+    for (const s of allVisibleServices) {
+      if (s.host?.id && !map.has(s.host.id)) {
+        map.set(s.host.id, s.host.name);
+      }
+    }
+    return Array.from(map.entries()).sort((a, b) => a[1].localeCompare(b[1], 'ru'));
+  }, [me, members, allVisibleServices]);
+
+  const activeHostId =
+    hostFilter && hostFilterOptions.some(([id]) => id === hostFilter) ? hostFilter : '';
+
+  const visibleServices = useMemo(
+    () =>
+      activeHostId
+        ? allVisibleServices.filter((s) => s.host?.id === activeHostId)
+        : allVisibleServices,
+    [allVisibleServices, activeHostId],
+  );
 
   if (!canManageServices(me)) {
     return <Navigate to="/songs" replace />;
   }
-
-  const visibleServices = services
-    .filter((s) => isServiceVisible(me, s))
-    .sort((a, b) => (b.created || 0) - (a.created || 0));
 
   const activeService =
     modalState && 'id' in modalState
@@ -415,15 +447,33 @@ export function ServicesPage() {
   return (
     <div>
       <h2>Календарь служений</h2>
-      <button
-        type="button"
-        className="p"
-        data-a="svcadd"
-        style={{ margin: '12px 0' }}
-        onClick={() => setModalState({ kind: 'create' })}
-      >
-        Добавить служение
-      </button>
+      <div className="row" style={{ margin: '12px 0', justifyContent: 'space-between' }}>
+        <button
+          type="button"
+          className="p"
+          data-a="svcadd"
+          onClick={() => setModalState({ kind: 'create' })}
+        >
+          Добавить служение
+        </button>
+        {canManageServices(me) && (
+          <Dropdown
+            filterStyle
+            label={
+              activeHostId
+                ? hostFilterOptions.find(([id]) => id === activeHostId)?.[1] || 'Все ведущие'
+                : 'Все ведущие'
+            }
+            value={activeHostId}
+            optionAction="hset"
+            options={[
+              { value: '', label: 'Все ведущие' },
+              ...hostFilterOptions.map(([id, name]) => ({ value: id, label: name })),
+            ]}
+            onChange={setHostFilter}
+          />
+        )}
+      </div>
 
       {visibleServices.length ? (
         <div style={{ overflowX: 'auto' }}>
@@ -470,7 +520,9 @@ export function ServicesPage() {
           </table>
         </div>
       ) : (
-        <p className="m">Служений пока нет.</p>
+        <p className="m">
+          {activeHostId ? 'У выбранного ведущего служений пока нет.' : 'Служений пока нет.'}
+        </p>
       )}
 
       {modalState?.kind === 'view' && activeService && (

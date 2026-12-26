@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { Dropdown } from '../components/Dropdown';
 import { Modal } from '../components/Modal';
@@ -361,6 +361,7 @@ function EditUserModal({
 
 export function UsersPage() {
   const { me, members, lists, writeDoc, showNotice } = useApp();
+  const navigate = useNavigate();
   const [cityFilter, setCityFilter] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [sortKey, setSortKey] = useState<'id' | 'name'>('id');
@@ -458,27 +459,39 @@ export function UsersPage() {
 
   return (
     <div>
+      <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
+        <button
+          type="button"
+          className="back"
+          style={{ marginBottom: 0 }}
+          data-a="go"
+          data-v="home"
+          onClick={() => navigate('/')}
+        >
+          <i className="ico ico-arrow-left" /> Вернуться на Главную
+        </button>
+        <button
+          type="button"
+          className="p"
+          style={{ marginLeft: 'auto' }}
+          data-a="addmodal"
+          onClick={() => setModalState({ kind: 'add' })}
+        >
+          Добавить пользователя
+        </button>
+      </div>
+
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <h2>Список пользователей</h2>
-        <span className="row">
+        {me?.role === 'admin' && (
           <button
             type="button"
-            className="p"
-            data-a="addmodal"
-            onClick={() => setModalState({ kind: 'add' })}
+            data-a="dlxls"
+            onClick={() => void handleExportExcel()}
           >
-            Добавить пользователя
+            Скачать архив
           </button>
-          {me?.role === 'admin' && (
-            <button
-              type="button"
-              data-a="dlxls"
-              onClick={() => void handleExportExcel()}
-            >
-              Скачать архив
-            </button>
-          )}
-        </span>
+        )}
       </div>
 
       <div id="ul" style={{ marginTop: 12 }}>

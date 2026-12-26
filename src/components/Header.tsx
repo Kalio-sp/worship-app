@@ -12,7 +12,7 @@ export function Header() {
   const isSongsRoute = pathname === '/songs' || pathname.startsWith('/songs/');
   const isSongDetailOrEdit =
     pathname.startsWith('/songs/') && pathname !== '/songs';
-  const showBackHome = pathname !== '/' && !isSongDetailOrEdit;
+  const showBackHome = pathname !== '/' && pathname !== '/users' && !isSongDetailOrEdit;
 
   return (
     <>
