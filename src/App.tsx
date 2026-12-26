@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Modal } from './components/Modal';
 import { PickSongModal } from './components/PickSongModal';
@@ -19,6 +19,11 @@ import { UsersPage } from './pages/UsersPage';
 
 function AppShell() {
   const { ready, me, notice, closeNotice } = useApp();
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
