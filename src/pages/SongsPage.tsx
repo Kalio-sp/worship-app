@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { normalizeSearch, searchSongs } from '../domain/chords';
 import { downloadAllSongsZip } from '../domain/export';
-import { canEditSongs, hasRole, isManager } from '../domain/roles';
+import { canEditSongs, isManager } from '../domain/roles';
 
 export function SongsPage() {
   const {
@@ -13,7 +13,6 @@ export function SongsPage() {
     setSearchQuery,
     openFolder,
     setOpenFolder,
-    openPickSong,
   } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
@@ -70,21 +69,6 @@ export function SongsPage() {
           </>
         )}
       </span>
-      {hasRole(me, 'host') && (
-        <button
-          type="button"
-          className="tl tl2"
-          data-a="tolist"
-          data-v={s.id}
-          style={{ marginLeft: 'auto' }}
-          onClick={(e) => {
-            e.stopPropagation();
-            openPickSong(s.id, s.key || '');
-          }}
-        >
-          Добавить в список
-        </button>
-      )}
       <small>
         {s.key || ''}
         {s.bpm ? ` · ${s.bpm}` : ''}

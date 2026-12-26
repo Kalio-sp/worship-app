@@ -34,7 +34,15 @@ export function Header() {
             <div className="m">Вы вошли как «{me.name || me.email}»</div>
           </div>
         </div>
-        <nav>
+        <nav
+          className={
+            isManager(me)
+              ? 'nav-mgr'
+              : canManageServices(me)
+                ? 'nav-host'
+                : undefined
+          }
+        >
           <button
             type="button"
             className={isSongsRoute ? 'on' : ''}

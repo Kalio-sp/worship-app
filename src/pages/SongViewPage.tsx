@@ -96,7 +96,7 @@ export function SongViewPage() {
     <div ref={containerRef}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <button type="button" data-a="bk" onClick={goBackToList}>
-          Вернуться к списку
+          <i className="ico ico-arrow-left" /> Вернуться к списку
         </button>
         <span className="row">
           {hasRole(me, 'host') && (
