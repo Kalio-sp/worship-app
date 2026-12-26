@@ -21,19 +21,6 @@ export function Modal({ onClose, align = 'center', children }: ModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        background: 'rgba(0,0,0,.5)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-        zIndex: 50,
-      }}
     >
       <div className={`mdl-box ${align === 'left' ? 'ml' : 'mc'}`}>
         {children}

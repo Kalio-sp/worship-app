@@ -78,14 +78,31 @@ button.grip{border:0;background:none;padding:6px 4px;color:var(--mut);cursor:gra
 button.grip:not(:disabled):hover,button.grip:not(:disabled):active{transform:none;filter:none;background:none;color:var(--chord);cursor:grabbing}
 .es.dragging{outline:1px dashed var(--chord);outline-offset:4px;border-radius:$radius-sm;opacity:.75}
 
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+:root{box-sizing:border-box;
+--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
+--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));
+--sal:max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px));
+--sar:max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px));
 --bg:#{$light-bg};--fg:#{$light-fg};--mut:#{$light-mut};--line:#{$light-line};--card:#{$light-card};--acc:#{$light-acc};--chord:#{$light-chord}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="default"]){color-scheme:dark;--bg:#{$dark-bg};--fg:#{$dark-fg};--mut:#{$dark-mut};--line:#{$dark-line};--card:#{$dark-card};--acc:#{$dark-acc};--chord:#{$dark-chord}}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#{$dark-bg};--fg:#{$dark-fg};--mut:#{$dark-mut};--line:#{$dark-line};--card:#{$dark-card};--acc:#{$dark-acc};--chord:#{$dark-chord}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:var(--sat);background:var(--bg)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:680px;margin:0 auto;padding:16px}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100dvh;
+  padding-top:var(--sat);
+  padding-bottom:var(--sab);
+  padding-left:var(--sal);
+  padding-right:var(--sar);
+}
+body::before,body::after{
+  content:'';position:fixed;left:0;right:0;background:var(--bg);z-index:45;pointer-events:none;
+}
+body::before{top:0;height:var(--sat)}
+body::after{bottom:0;height:var(--sab)}
+#app{max-width:680px;margin:0 auto;padding:16px 16px 28px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
 header>div{flex:0 0 auto}
 h1{font-size:20px;margin:0;font-weight:600;white-space:nowrap}
@@ -175,7 +192,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
 button,a,select,label{touch-action:manipulation}
 input[type=text],input[type=password],input[type=search],input:not([type]),textarea{-webkit-appearance:none;appearance:none;border-radius:$radius-sm}
-#mdl .mdl-box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
+#mdl{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));
+  z-index:50;
+}
+#mdl .mdl-box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:420px;width:100%;max-height:calc(100dvh - 32px - var(--sat) - var(--sab));overflow:auto}
 #mdl .mc{text-align:center}
 #mdl .mc .row{justify-content:center}
 #mdl .ml{text-align:left}
@@ -412,17 +435,29 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
 }
 
 // ==========================================================================
-//  Кнопки выбора цвета элементов («Цвет элементов»): каждая залита своим цветом
+//  Кнопки выбора цвета элементов («Цвет элементов»): равносторонние квадратики
+//  с кружочком внутри, залитые соответствующим цветом
 // ==========================================================================
 button.sw{
+  width:44px;
+  height:44px;
+  padding:0;
+  border-radius:$radius;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
   background-color:var(--sc)!important;
   border:1.5px solid rgba(0,0,0,.18)!important;
   color:var(--sc-on,#fff)!important;
-  font-weight:600;
   transition:background-color .24s ease,opacity .24s ease,transform .18s ease,box-shadow .24s ease;
 }
 button.sw i{
-  border:1.5px solid var(--sc-on,#fff);
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  display:block;
+  border:2px solid var(--sc-on,#fff);
 }
 button.sw:not(:disabled):hover,
 button.sw:not(:disabled):active{
@@ -433,6 +468,9 @@ button.sw:not(:disabled):active{
 }
 button.sw.on{
   box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sc);
+}
+button.sw.on i{
+  background-color:var(--sc-on,#fff)!important;
 }
 @supports not (background:color-mix(in srgb,red 80%,transparent)){
   button.sw:not(:disabled):hover,

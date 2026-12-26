@@ -63,6 +63,8 @@ export function ThemePicker() {
                 className={`sw ${pref.accent === key ? 'on' : ''}`}
                 data-a="acc"
                 data-v={key}
+                title={label}
+                aria-label={label}
                 style={
                   {
                     '--sc': color,
@@ -72,7 +74,6 @@ export function ThemePicker() {
                 onClick={() => void setPref({ accent: key }, persist)}
               >
                 <i style={{ background: color }} />
-                {label}
               </button>
             );
           },

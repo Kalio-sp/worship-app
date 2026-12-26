@@ -57,6 +57,11 @@ function isEffectiveDark(theme: ThemeMode, systemDark: boolean): boolean {
   return theme === 'dark' || theme === 'default' || (theme === 'auto' && systemDark);
 }
 
+function setMetaThemeColor(color: string): void {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', color);
+}
+
 function applyThemeToDom(pref: ThemePref, systemDark: boolean): void {
   const root = document.documentElement;
 
@@ -67,6 +72,7 @@ function applyThemeToDom(pref: ThemePref, systemDark: boolean): void {
     root.style.setProperty('--ad', '#efb956');
     root.style.setProperty('--tx', '#7d2531');
     root.style.setProperty('--on', '#7d2531');
+    setMetaThemeColor('#7d2531');
     return;
   }
 
@@ -82,6 +88,7 @@ function applyThemeToDom(pref: ThemePref, systemDark: boolean): void {
   root.style.setProperty('--ad', palette[2]);
   root.style.setProperty('--tx', dark ? '#ffffff' : '#000000');
   root.style.setProperty('--on', relativeLuminance(color) > 0.45 ? '#161615' : '#ffffff');
+  setMetaThemeColor(dark ? '#161615' : '#fafaf8');
 }
 
 interface ThemeContextValue {

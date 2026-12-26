@@ -30,10 +30,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       {message && (
         <div
+          className="toast-msg"
           style={{
             position: 'fixed',
             left: '50%',
-            bottom: 24,
+            bottom: 'calc(24px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)))',
             transform: 'translateX(-50%)',
             background: 'var(--acc)',
             color: 'var(--on, #fff)',
