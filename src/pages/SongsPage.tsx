@@ -69,7 +69,7 @@ export function SongsPage() {
           </>
         )}
       </span>
-      <small>
+      <small className="song-meta">
         {s.key || ''}
         {s.bpm ? ` · ${s.bpm}` : ''}
       </small>

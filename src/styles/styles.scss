@@ -108,27 +108,31 @@ header>div{flex:0 0 auto}
 h1{font-size:20px;margin:0;font-weight:600;white-space:nowrap}
 h2{font-size:18px;margin:0 0 4px;font-weight:600}
 nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button,.lnkb,label>span.upload-btn{font-size:16px}
+header nav button{font-size:16px}
+button{background:none;border:1px solid var(--line);border-radius:$radius-sm;padding:7px 12px 9px;cursor:pointer}
 @media (max-width:640px){
 header{flex-wrap:wrap;row-gap:12px}
 header>div{flex:1 1 100%}
 header nav{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:6px}
-header nav button{flex:1 1 0;min-width:0;padding:8px 8px;font-size:13.5px;line-height:1.25;white-space:nowrap}
+button,.lnkb,label>span.upload-btn,.tl.tl2,button.flagb{font-size:13px}
+header nav button{flex:1 1 0;min-width:0;padding:8px 8px;font-size:16px;line-height:1.25;white-space:nowrap}
 header nav button.gear{flex:0 0 46px;padding:8px 10px}
 header nav.nav-mgr,header nav.nav-host{flex-wrap:wrap}
-header nav.nav-mgr button[data-v="songs"]{flex:1 1 34%}
-header nav.nav-mgr button[data-v="svc"]{flex:1 1 56%}
+header nav.nav-mgr button[data-v="songs"]{flex:1 1 30%}
+header nav.nav-mgr button[data-v="svc"]{flex:1 1 60%}
 header nav.nav-mgr button[data-v="users"]{flex:1 1 calc(100% - 54px)}
 header nav.nav-mgr button.gear{flex:0 0 46px}
 header nav.nav-host button[data-v="songs"]{flex:1 1 calc(100% - 54px);order:1}
 header nav.nav-host button.gear{flex:0 0 46px;order:2}
 header nav.nav-host button[data-v="svc"]{flex:1 1 100%;order:3}
+#res .l>span{font-size:13px;line-height:1.35}
 .key-label{display:none}
 .kd:not(.cf):not(.vm-dd){margin-left:auto}
-.kd:not(.cf) button.kb{min-width:66px;gap:6px;padding:7px 9px 9px;font-size:14px}
-.kd.vm-dd button.kb{min-width:auto;gap:6px;padding:7px 10px 9px;font-size:14px}
+.kd:not(.cf) button.kb{min-width:64px;gap:6px;padding:7px 9px 9px}
+.kd.vm-dd button.kb{min-width:auto;gap:6px;padding:7px 10px 9px}
 }
-button,select,input,textarea{font:inherit;color:var(--fg)}
-button{background:none;border:1px solid var(--line);border-radius:$radius-sm;padding:7px 12px 9px;cursor:pointer}
 button.p{background:var(--acc);border-color:var(--acc);color:var(--on,#fff)}
 button.on{border-color:var(--acc);color:var(--acc)}
 button.d{color:$red-alt}
@@ -137,6 +141,7 @@ textarea{min-height:110px;resize:vertical;font-family:ui-monospace,Menlo,monospa
 label{font-size:13px;color:var(--mut)}
 .l{padding:11px 8px;border-radius:6px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .l small,.m{color:var(--mut);font-size:13px}
+.song-meta{width:70px;flex:0 0 70px;text-align:right;white-space:nowrap}
 .fd{display:flex;gap:8px;align-items:center;margin:10px 0}
 .fb{min-width:96px;text-align:left;font-weight:700;color:var(--chord);border:1px solid var(--chord);border-radius:$radius}
 .ut{width:100%;border-collapse:collapse;font-size:14px}
@@ -155,7 +160,7 @@ select:disabled{appearance:none;-webkit-appearance:none;background-image:none;op
 .svt tr:nth-child(even) td{background:var(--fill)}
 .svflag{display:flex;justify-content:flex-end;margin:10px 0 0}
 .svflag+.acc{margin-top:4px}
-button.flagb{padding:2px 10px 3px;font-size:12px;font-weight:600;border:0;border-radius:7px;background:$red;color:#fff}
+button.flagb{padding:2px 10px 3px;font-weight:600;border:0;border-radius:7px;background:$red;color:#fff}
 button.flagb:not(:disabled):not(.p):not(.d):not(.td):hover{background:$red;border:0}
 .kd{position:relative;order:3}
 button.kb{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:84px;border:1px solid var(--acc);color:var(--acc);font-weight:700;border-radius:$radius}
@@ -244,7 +249,7 @@ button.gear:not(:disabled):active{transform:scale(.92)}
 button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in srgb,var(--sc) 20%,transparent);border-color:var(--sc)}
 @media (prefers-reduced-motion:reduce){button{transition:none}button:not(:disabled):hover,button:not(:disabled):active{transform:none}}
 .tl{border:1px solid var(--chord);color:var(--chord);border-radius:$radius;font-weight:700}
-.tl.tl2{font-size:12px;border-width:1px;font-weight:400}
+.tl.tl2{border-width:1px;font-weight:400}
 .td{border:1px solid $red;color:$red;border-radius:7px;font-weight:700;padding:0 8px 1px}
 .pg{font-size:28px;display:flex;align-items:center;gap:10px;margin:0}
 .cnt{border:2px solid var(--chord);border-radius:$radius;padding:0 10px;font-size:16px;font-weight:700;color:var(--chord)}
