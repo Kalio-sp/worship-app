@@ -24,7 +24,6 @@ export interface Member {
   name: string;
   role: Role;
   roles: Role[];
-  photo?: string;
   canEdit?: boolean;
   uid?: number;
   city?: string;
@@ -41,14 +40,12 @@ export interface MemberCreatePayload {
   password: string;
   name: string;
   roles: Role[];
-  photo?: string;
   city?: string;
   church?: string;
 }
 
 export interface MemberUpdatePayload {
   name?: string;
-  photo?: string;
   theme?: ThemeMode;
   accent?: AccentKey;
   seen?: Record<string, number>;

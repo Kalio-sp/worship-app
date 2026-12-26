@@ -16,7 +16,7 @@ async function importData(store, data, force) {
   let maxUid = 0;
   for (const [id, m] of Object.entries(data.members || {})) {
     const roles = (m.roles && m.roles.length) ? m.roles : (m.role ? [m.role] : []);
-    const doc = Object.assign(pick(m, ['email', 'name', 'photo', 'canEdit', 'uid', 'city', 'church', 'blocked', 'last', 'theme', 'accent', 'seen']), {
+    const doc = Object.assign(pick(m, ['email', 'name', 'canEdit', 'uid', 'city', 'church', 'blocked', 'last', 'theme', 'accent', 'seen']), {
       email: String(m.email || '').trim().toLowerCase(), roles, role: m.role || roles[0] || '', sv: 0
     });
     if (m.pw) { doc.pwHash = await hashPassword(m.pw); doc.pwEnc = encrypt(m.pw); }

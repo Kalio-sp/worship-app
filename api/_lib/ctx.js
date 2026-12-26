@@ -12,7 +12,7 @@ async function bootstrapAdmin(store) {
   await store.setMin('uid', 1);
   await store.set('members', 'admin-root', {
     email, pwHash: await hashPassword(pw), pwEnc: encrypt(pw), sv: 0, name: 'Администратор', role: 'admin', roles: ['admin'],
-    photo: '', canEdit: true, uid: 1, city: '', church: '', blocked: false, last: ''
+    canEdit: true, uid: 1, city: '', church: '', blocked: false, last: ''
   });
 }
 

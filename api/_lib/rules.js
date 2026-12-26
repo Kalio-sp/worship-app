@@ -42,7 +42,7 @@ function visibleMember(u, m) {
 const visibleService = (u, s) => isAdmin(u) || sameOrg(u, s);
 function publicMember(m) {
   const o = Object.assign({}, m);
-  for (const k of ['pwHash', 'pwEnc', 'ph', 'pw', 'sv']) delete o[k];
+  for (const k of ['pwHash', 'pwEnc', 'ph', 'pw', 'sv', 'photo']) delete o[k];
   return o;
 }
 function viewFor(user, snap) {
@@ -63,11 +63,6 @@ function str(v, max, field, required) {
 function cleanLogin(v) { return str(v, 80, 'email', true).toLowerCase(); }
 function cleanPassword(v) {
   if (typeof v !== 'string' || v.length < 4 || v.length > 200) throw new HttpError(400, 'invalid', { field: 'password' });
-  return v;
-}
-function cleanPhoto(v) {
-  if (v === undefined || v === null || v === '') return '';
-  if (typeof v !== 'string' || v.length > 80000 || !/^data:image\/(jpeg|png|webp);base64,/.test(v)) throw invalid('photo');
   return v;
 }
 function cleanRoles(v) {
@@ -107,23 +102,23 @@ async function memberCreate(ctx, id, d) {
   const uid = await ctx.store.incr('uid');
   return {
     email, pwHash: await hashPassword(pw), pwEnc: encrypt(pw), sv: 0,
-    name: str(d.name, 120, 'name'), role: prim(roles), roles, photo: cleanPhoto(d.photo),
+    name: str(d.name, 120, 'name'), role: prim(roles), roles,
     canEdit: false, uid, city, church, blocked: false, last: ''
   };
 }
 
-const SELF = ['name', 'photo', 'theme', 'accent', 'seen'];
+const SELF = ['name', 'theme', 'accent', 'seen'];
 async function memberUpdate(ctx, id, d, cur) {
   const u = ctx.user, self = id === u.id;
   let allowed;
   if (self) { allowed = SELF.slice(); if (isMgr(u)) allowed.push('email', 'password'); if (isAdmin(u)) allowed.push('city', 'church'); }
-  else if (isAdmin(u)) allowed = ['name', 'city', 'church', 'roles', 'canEdit', 'blocked', 'email', 'password', 'photo'];
+  else if (isAdmin(u)) allowed = ['name', 'city', 'church', 'roles', 'canEdit', 'blocked', 'email', 'password'];
   else if (u.role === 'leader') {
     if (cur.role === 'admin' || !sameOrg(u, cur)) throw forbid();
     allowed = ['name', 'roles', 'canEdit', 'blocked', 'email', 'password'];
   } else throw forbid();
 
-  const IGNORE = ['role', 'uid', 'id', 'last', 'by'];
+  const IGNORE = ['role', 'uid', 'id', 'last', 'by', 'photo'];
   const next = Object.assign({}, cur);
   const all = await ctx.members();
   for (const k of Object.keys(d)) {
@@ -136,7 +131,6 @@ async function memberUpdate(ctx, id, d, cur) {
     const v = d[k];
     switch (k) {
       case 'name': next.name = str(v, 120, 'name'); break;
-      case 'photo': next.photo = cleanPhoto(v); break;
       case 'theme': if (!THEMES.includes(v)) throw invalid('theme'); next.theme = v; break;
       case 'accent': if (!ACCENTS.includes(v)) throw invalid('accent'); next.accent = v; break;
       case 'seen': {

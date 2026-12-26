@@ -5,7 +5,7 @@ import { Dropdown } from '../components/Dropdown';
 import { Modal } from '../components/Modal';
 import { useApp } from '../context/AppContext';
 import { downloadUsersExcel } from '../domain/export';
-import { cropAvatarToDataUrl, randomId } from '../domain/files';
+import { randomId } from '../domain/files';
 import {
   allRoles,
   canManageMember,
@@ -38,7 +38,6 @@ function AddUserModal({ onClose }: { onClose: () => void }) {
   const { me, lists, writeDoc } = useApp();
   const isLeader = me?.role === 'leader';
 
-  const [photo, setPhoto] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -55,15 +54,6 @@ function AddUserModal({ onClose }: { onClose: () => void }) {
 
   const toggleRole = (r: Role) => {
     setRoles((prev) => (prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r]));
-  };
-
-  const handlePhoto = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      setPhoto(await cropAvatarToDataUrl(file));
-    } catch {
-      /* ignore invalid image */
-    }
   };
 
   const handleSave = async () => {
@@ -83,7 +73,6 @@ function AddUserModal({ onClose }: { onClose: () => void }) {
         password,
         name: cleanName,
         roles,
-        photo,
         city: isLeader ? me?.city || '' : city,
         church: isLeader ? me?.church || '' : church,
       });
@@ -107,27 +96,6 @@ function AddUserModal({ onClose }: { onClose: () => void }) {
   return (
     <Modal onClose={onClose} align="left">
       <h2>Добавить пользователя</h2>
-      <div className="row" style={{ margin: '8px 0' }}>
-        <div
-          id="npv"
-          className="ava"
-          style={{
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundImage: photo ? `url(${photo})` : undefined,
-          }}
-        />
-        <label className="row" style={{ cursor: 'pointer' }}>
-          <span className="upload-btn">Фото (необязательно)</span>
-          <input
-            id="nph"
-            type="file"
-            accept="image/*"
-            style={{ display: 'none' }}
-            onChange={(e) => void handlePhoto(e.target.files?.[0])}
-          />
-        </label>
-      </div>
 
       <label htmlFor="an">ФИО *</label>
       <input
@@ -603,13 +571,6 @@ export function UsersPage() {
 
       {modalState?.kind === 'view' && activeMember && (
         <Modal onClose={() => setModalState(null)} align="left">
-          <div className="row" style={{ marginBottom: 6 }}>
-            {activeMember.photo ? (
-              <img className="ava" src={activeMember.photo} alt="" />
-            ) : (
-              <div className="ava" />
-            )}
-          </div>
           {[
             ['ID', activeMember.uid],
             ['ФИО', activeMember.name],
