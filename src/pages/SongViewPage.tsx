@@ -15,6 +15,14 @@ import {
 import { downloadSongPdf } from '../domain/export';
 import { canEditSongs, hasRole, isManager } from '../domain/roles';
 
+type SongViewMode = 'all' | 'chords' | 'lyrics';
+
+const VIEW_MODE_OPTIONS: Array<{ value: SongViewMode; label: string }> = [
+  { value: 'all', label: 'Слова с аккордами' },
+  { value: 'chords', label: 'Только аккорды' },
+  { value: 'lyrics', label: 'Только слова' },
+];
+
 export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -23,13 +31,13 @@ export function SongViewPage() {
   const song = songs.find((x) => x.id === id);
 
   const [selectedKey, setSelectedKey] = useState('');
-  const [chordsOnly, setChordsOnly] = useState(false);
+  const [viewMode, setViewMode] = useState<SongViewMode>('all');
   const [openAudioIds, setOpenAudioIds] = useState<Record<string, boolean>>({});
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setSelectedKey('');
-    setChordsOnly(false);
+    setViewMode('all');
     setOpenAudioIds({});
   }, [id]);
 
@@ -42,14 +50,27 @@ export function SongViewPage() {
     run();
     window.addEventListener('resize', run);
     return () => window.removeEventListener('resize', run);
-  }, [song, shift, chordsOnly]);
+  }, [song, shift, viewMode]);
 
   if (!song) {
     return <Navigate to="/songs" replace />;
   }
 
-  const hasChordsSection = (song.sections || []).some((z) => isChordsSection(z.t));
-  const visibleSections = (song.sections || []).filter((z) => !chordsOnly || isChordsSection(z.t));
+  const visibleSections = (song.sections || []).filter((sec) => {
+    if (viewMode === 'chords') return isChordsSection(sec.t);
+    if (viewMode === 'lyrics') {
+      if (isChordsSection(sec.t)) return false;
+      if (isInstrumentalSection(sec.t)) {
+        const plain = (sec.x || '').replace(/\[[^\]]+\]/g, '').replace(/[|:\s]+/g, '');
+        return plain.length > 0;
+      }
+      return true;
+    }
+    return true;
+  });
+
+  const currentModeLabel =
+    VIEW_MODE_OPTIONS.find((o) => o.value === viewMode)?.label || 'Слова с аккордами';
   const subtitles = [song.alt, song.en].filter(Boolean).join(' · ');
 
   const authorInfo = song.editedBy
@@ -104,10 +125,8 @@ export function SongViewPage() {
       <h2 style={{ marginTop: 12, color: 'var(--acc)', fontSize: 27 }}>{song.title}</h2>
       {subtitles && <div className="m">{subtitles}</div>}
 
-      <div className="row" style={{ margin: '12px 0' }}>
-        <span className="m" style={{ order: 3, marginLeft: 'auto' }}>
-          Тональность
-        </span>
+      <div className="row song-controls" style={{ margin: '12px 0' }}>
+        {song.key && <span className="m key-label">Тональность</span>}
         {song.key && (
           <Dropdown
             label={targetKey}
@@ -126,18 +145,19 @@ export function SongViewPage() {
             {song.bpm} bpm
           </span>
         )}
-        {hasChordsSection && (
-          <button
-            type="button"
-            className="tl"
-            data-a="co"
-            style={{ marginLeft: 'auto' }}
-            onClick={() => setChordsOnly((v) => !v)}
-          >
-            {chordsOnly ? 'Показать песню' : 'Только аккорды'}
-          </button>
-        )}
+        <Dropdown
+          className="vm-dd"
+          label={currentModeLabel}
+          value={viewMode}
+          options={VIEW_MODE_OPTIONS}
+          optionAction="vmode"
+          onChange={(val) => setViewMode(val as SongViewMode)}
+        />
       </div>
+
+      {viewMode === 'chords' && !visibleSections.length && (
+        <p className="m">Раздел «АККОРДЫ» в этой песне не добавлен.</p>
+      )}
 
       {visibleSections.map((sec, idx) => {
         if (isLinkSection(sec.t)) {
@@ -199,6 +219,7 @@ export function SongViewPage() {
               shift={shift}
               preferFlat={preferFlat}
               instrumental={isInstrumentalSection(sec.t)}
+              hideChords={viewMode === 'lyrics'}
             />
           </div>
         );

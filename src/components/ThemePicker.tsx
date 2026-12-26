@@ -4,6 +4,7 @@ import { ACCENTS, useTheme } from '../context/ThemeContext';
 import type { AccentKey, ThemeMode } from '../types/models';
 
 const THEME_MODES: Array<[ThemeMode, string]> = [
+  ['default', 'По умолчанию'],
   ['auto', 'Как на устройстве'],
   ['light', 'Светлая'],
   ['dark', 'Тёмная'],

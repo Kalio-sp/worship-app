@@ -79,7 +79,7 @@ button.grip:not(:disabled):hover,button.grip:not(:disabled):active{transform:non
 
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#{$light-bg};--fg:#{$light-fg};--mut:#{$light-mut};--line:#{$light-line};--card:#{$light-card};--acc:#{$light-acc};--chord:#{$light-chord}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#{$dark-bg};--fg:#{$dark-fg};--mut:#{$dark-mut};--line:#{$dark-line};--card:#{$dark-card};--acc:#{$dark-acc};--chord:#{$dark-chord}}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="default"]){color-scheme:dark;--bg:#{$dark-bg};--fg:#{$dark-fg};--mut:#{$dark-mut};--line:#{$dark-line};--card:#{$dark-card};--acc:#{$dark-acc};--chord:#{$dark-chord}}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#{$dark-bg};--fg:#{$dark-fg};--mut:#{$dark-mut};--line:#{$dark-line};--card:#{$dark-card};--acc:#{$dark-acc};--chord:#{$dark-chord}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -96,8 +96,10 @@ header>div{flex:1 1 100%}
 header nav{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:6px}
 header nav button{flex:1 1 0;min-width:0;padding:8px 5px;font-size:12.5px;line-height:1.2}
 header nav button.gear{flex:0 0 auto;padding:8px 10px}
-span.m[style*="order:3"]{display:none}
-.kd:not(.cf){margin-left:auto}
+.key-label{display:none}
+.kd:not(.cf):not(.vm-dd){margin-left:auto}
+.kd:not(.cf) button.kb{min-width:66px;gap:6px;padding:7px 9px 9px;font-size:14px}
+.kd.vm-dd button.kb{min-width:auto;gap:6px;padding:7px 10px 9px;font-size:14px}
 }
 button,select,input,textarea{font:inherit;color:var(--fg)}
 button{background:none;border:1px solid var(--line);border-radius:$radius-sm;padding:7px 12px 9px;cursor:pointer}
@@ -146,6 +148,9 @@ label:hover>span.upload-btn{background:color-mix(in srgb,var(--acc) 12%,transpar
 .l.hl{background:color-mix(in srgb,color-mix(in srgb,var(--acc) 14%,var(--bg)) 30%,transparent)}
 .kd.cf{order:0}
 .kd.cf button.kb{min-width:170px}
+.key-label{order:2;margin-left:auto}
+.kd.vm-dd{order:1}
+.kd.vm-dd button.kb{min-width:185px;white-space:nowrap}
 .pbadge{width:26px;height:26px;padding:0;border:0;border-radius:50%;background:$red;color:#fff;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .pbadge.ok{background:$green}
 .lnkb{display:inline-flex;align-items:center;gap:8px;margin:10px 0;padding:7px 12px 9px;border:1px solid var(--chord);border-radius:$radius;color:var(--chord);font-weight:600;text-decoration:none;background:none;cursor:pointer;transition:background-color .18s ease,transform .18s ease}
@@ -155,6 +160,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
 button,a,select,label{touch-action:manipulation}
 input[type=text],input[type=password],input[type=search],input:not([type]),textarea{-webkit-appearance:none;appearance:none;border-radius:$radius-sm}
+#mdl .mdl-box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
 #mdl .mc{text-align:center}
 #mdl .mc .row{justify-content:center}
 #mdl .ml{text-align:left}
@@ -219,4 +225,169 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
 .end-badge{
   background:$badge-bg;color:$badge-fg;font-weight:600;
   border:1px solid $badge-line;border-radius:8px;padding:1px 8px;white-space:nowrap;
+}
+
+// ==========================================================================
+//  Тема «По умолчанию» (стиль логотипа Praise and Worship)
+//  Фон: бордовый (#7d2531), кнопки: золотой крест (#efb956),
+//  текст на кнопках и карточках: бордовый (#7d2531), рамки: двойная окантовка лого
+// ==========================================================================
+:root[data-theme="default"]{
+  color-scheme:dark;
+  --bg:#7d2531;
+  --fg:#faf4e8;
+  --mut:#e8d3c3;
+  --line:rgba(239,185,86,.45);
+  --card:#fbf5ea;
+  --acc:#efb956;
+  --chord:#efb956;
+  --on:#7d2531;
+  --tx:#7d2531;
+
+  $logo-maroon:#7d2531;
+  $logo-gold:#efb956;
+  $logo-gold-soft:rgba(239,185,86,.8);
+  $logo-cream:#fbf5ea;
+  $logo-border-outer:rgba(239,185,86,.88);
+  $logo-border-inner:rgba(250,244,232,.35);
+
+  // Все кнопки — цветом креста (#efb956) с бордовым текстом и рамкой в стиле лого
+  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb),
+  .lnkb,
+  label>span.upload-btn{
+    background-color:$logo-gold!important;
+    color:$logo-maroon!important;
+    border:2px solid $logo-border-outer!important;
+    border-radius:$radius!important;
+    box-shadow:inset 0 0 0 1px rgba(125,37,49,.3);
+    font-weight:600;
+    transition:background-color .24s ease,border-color .24s ease,transform .18s ease,box-shadow .24s ease;
+  }
+
+  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(:disabled):hover,
+  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(:disabled):active,
+  .lnkb:hover,
+  .lnkb:active,
+  label:hover>span.upload-btn{
+    background-color:$logo-gold-soft!important;
+    border-color:$logo-border-outer!important;
+    color:$logo-maroon!important;
+    filter:none;
+  }
+
+  // Активный пункт навигации / выбранная опция
+  button.on:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb){
+    background-color:$logo-cream!important;
+    color:$logo-maroon!important;
+    border-color:$logo-gold!important;
+    box-shadow:inset 0 0 0 1px rgba(125,37,49,.35),0 0 0 1px $logo-gold;
+  }
+
+  button.sw i{border-color:$logo-maroon}
+  button.eye{color:$logo-maroon}
+  button.eye:not(:disabled):hover{color:#5a1720}
+  button.grip{color:$logo-gold}
+  button.sa{color:$logo-gold}
+  button.sa.on{color:$logo-cream}
+
+  // Двойные скруглённые рамки в стиле квадрата логотипа
+  .box,
+  .card,
+  #mdl>div,
+  input,
+  select,
+  textarea,
+  .kl{
+    background-color:$logo-cream;
+    color:$logo-maroon;
+    border:2px solid $logo-border-outer;
+    border-radius:$radius;
+    box-shadow:inset 0 0 0 1px rgba(125,37,49,.26);
+  }
+
+  .box .m,.card .m,#mdl>div .m,.card small{color:#8c3a45}
+  .box .st,.box .ln{color:$logo-maroon}
+  .box .c,.box .ic{color:#a84917}
+  #mdl>div h2,#mdl>div label,#mdl>div span{color:$logo-maroon}
+  #mdl>div .pk{border:1.5px solid rgba(125,37,49,.35);background:#fffaf1}
+  #mdl>div input[type="checkbox"],#mdl>div input[type="radio"]{box-shadow:none;border-color:$logo-maroon;accent-color:$logo-maroon}
+
+  input::placeholder,textarea::placeholder{color:rgba(125,37,49,.55)}
+  select:disabled,input:disabled{background-color:#f2e7d6;color:rgba(125,37,49,.78)}
+
+  // Выпадающий список
+  .kd.open button.kb{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+  .kl{border-top:0;border-radius:0 0 $radius $radius}
+  .ko{color:$logo-maroon}
+  .ko:hover{background:rgba(239,185,86,.24)}
+  .ko.base,.ko.cur{background:rgba(239,185,86,.38);color:$logo-maroon;font-weight:700}
+  .ko.cur::after{background-color:$logo-maroon}
+
+  // Аккордеон служений и бейджи на бордовом фоне
+  .acc{
+    --fill:rgba(239,185,86,.14);
+    border:2px solid $logo-border-outer;
+    box-shadow:inset 0 0 0 1px $logo-border-inner;
+  }
+  .fr{
+    background:rgba(92,22,33,.65);
+    border:1.5px solid rgba(239,185,86,.65);
+    box-shadow:inset 0 0 0 1px rgba(250,244,232,.18);
+    color:#faf4e8;
+  }
+  .cnt{
+    border:2px solid $logo-border-outer;
+    box-shadow:inset 0 0 0 1px $logo-border-inner;
+    color:$logo-gold;
+  }
+  .err{color:#ffd08a}
+  #mdl>div .err{color:#b01c28}
+  header{border-bottom:1.5px solid rgba(239,185,86,.55)}
+  .fl{border-left:2px solid rgba(239,185,86,.55)}
+  .l.hl{background:rgba(239,185,86,.18)}
+  .svt{--fill:rgba(239,185,86,.1)}
+}
+
+// ==========================================================================
+//  Светлая тема: сплошная заливка всех кнопок выбранным цветом элементов
+//  и плавная анимация смены фоновой заливки на прозрачность 0.8 при hover/click
+// ==========================================================================
+:root[data-theme="light"]{
+  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb),
+  .lnkb,
+  label>span.upload-btn{
+    background-color:var(--acc)!important;
+    border-color:var(--acc)!important;
+    color:var(--on,#fff)!important;
+    transition:background-color .25s ease,border-color .25s ease,opacity .25s ease,transform .18s ease,box-shadow .25s ease;
+  }
+
+  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(:disabled):hover,
+  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(:disabled):active,
+  .lnkb:hover,
+  .lnkb:active,
+  label:hover>span.upload-btn,
+  .kd.open button.kb{
+    background-color:color-mix(in srgb,var(--acc) 80%,transparent)!important;
+    border-color:color-mix(in srgb,var(--acc) 80%,transparent)!important;
+    color:var(--on,#fff)!important;
+    filter:none;
+  }
+
+  button.on:not(.eye):not(.grip):not(.sa){
+    box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);
+    font-weight:600;
+  }
+
+  button.sw i{border-color:var(--on,#fff)}
+
+  @supports not (background:color-mix(in srgb,red 80%,transparent)){
+    button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(:disabled):hover,
+    button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(:disabled):active,
+    .lnkb:hover,
+    .lnkb:active,
+    label:hover>span.upload-btn{
+      opacity:.8;
+    }
+  }
 }

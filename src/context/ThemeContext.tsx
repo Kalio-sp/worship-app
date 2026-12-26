@@ -13,16 +13,18 @@ export const ACCENTS: Record<AccentKey, [label: string, light: string, dark: str
   brown: ['Коричневая', '#7b4a2d', '#c9976f'],
 };
 
+const VALID_THEMES: ThemeMode[] = ['default', 'auto', 'light', 'dark'];
+
 export interface ThemePref {
   theme: ThemeMode;
   accent: AccentKey;
 }
 
 function loadLocalPref(): ThemePref {
-  const base: ThemePref = { theme: 'auto', accent: 'orange' };
+  const base: ThemePref = { theme: 'default', accent: 'orange' };
   try {
     const parsed = JSON.parse(localStorage.getItem('wl_th') || '{}') as Partial<ThemePref>;
-    if (parsed.theme === 'auto' || parsed.theme === 'light' || parsed.theme === 'dark') {
+    if (parsed.theme && VALID_THEMES.includes(parsed.theme)) {
       base.theme = parsed.theme;
     }
     if (parsed.accent && parsed.accent in ACCENTS) {
@@ -52,11 +54,22 @@ function relativeLuminance(hex: string): number {
 }
 
 function isEffectiveDark(theme: ThemeMode, systemDark: boolean): boolean {
-  return theme === 'dark' || (theme === 'auto' && systemDark);
+  return theme === 'dark' || theme === 'default' || (theme === 'auto' && systemDark);
 }
 
 function applyThemeToDom(pref: ThemePref, systemDark: boolean): void {
   const root = document.documentElement;
+
+  if (pref.theme === 'default') {
+    root.setAttribute('data-theme', 'default');
+    root.style.setProperty('--acc', '#efb956');
+    root.style.setProperty('--chord', '#efb956');
+    root.style.setProperty('--ad', '#efb956');
+    root.style.setProperty('--tx', '#7d2531');
+    root.style.setProperty('--on', '#7d2531');
+    return;
+  }
+
   const dark = isEffectiveDark(pref.theme, systemDark);
   const palette = ACCENTS[pref.accent] || ACCENTS.orange;
   const color = dark ? palette[2] : palette[1];
@@ -131,7 +144,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const syncFromMember = useCallback((member: Member | null) => {
     if (!member || pendingRef.current) return;
-    const mTheme: ThemeMode = member.theme || 'auto';
+    const mTheme: ThemeMode =
+      member.theme && VALID_THEMES.includes(member.theme) ? member.theme : 'default';
     const mAccent: AccentKey = member.accent && member.accent in ACCENTS ? member.accent : 'orange';
     if (mTheme !== prefRef.current.theme || mAccent !== prefRef.current.accent) {
       const next: ThemePref = { theme: mTheme, accent: mAccent };

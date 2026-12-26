@@ -1,7 +1,7 @@
 export type BaseRole = 'admin' | 'leader' | 'host' | 'singer' | 'musician';
 export type Role = BaseRole | (string & {});
 
-export type ThemeMode = 'auto' | 'light' | 'dark';
+export type ThemeMode = 'default' | 'auto' | 'light' | 'dark';
 export type AccentKey =
   | 'orange'
   | 'red'

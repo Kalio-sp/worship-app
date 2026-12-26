@@ -9,7 +9,7 @@ const { hashPassword, encrypt, decrypt } = require('./auth');
 const PR = ['admin', 'leader', 'host', 'singer', 'musician'];
 const KEYS = ['Ab', 'A', 'A#', 'Bb', 'H', 'C', 'C#', 'Db', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'G#'];
 const ACCENTS = ['orange', 'red', 'green', 'blue', 'yellow', 'teal', 'black', 'white', 'brown'];
-const THEMES = ['auto', 'light', 'dark'];
+const THEMES = ['default', 'auto', 'light', 'dark'];
 const ID_RE = /^[0-9a-f-]{36}$/;
 
 const same = (a, b) => JSON.stringify(a === undefined || a === null ? '' : a) === JSON.stringify(b === undefined || b === null ? '' : b);

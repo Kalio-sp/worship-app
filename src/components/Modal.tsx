@@ -35,20 +35,7 @@ export function Modal({ onClose, align = 'center', children }: ModalProps) {
         zIndex: 50,
       }}
     >
-      <div
-        className={align === 'left' ? 'ml' : 'mc'}
-        style={{
-          background: 'var(--card)',
-          color: 'var(--fg)',
-          border: '1px solid var(--line)',
-          borderRadius: 12,
-          padding: 18,
-          maxWidth: 420,
-          width: '100%',
-          maxHeight: '90vh',
-          overflow: 'auto',
-        }}
-      >
+      <div className={`mdl-box ${align === 'left' ? 'ml' : 'mc'}`}>
         {children}
       </div>
     </div>

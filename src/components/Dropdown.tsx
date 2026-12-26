@@ -13,6 +13,7 @@ interface DropdownProps {
   onChange: (value: string) => void;
   filterStyle?: boolean;
   optionAction?: string;
+  className?: string;
 }
 
 export function Dropdown({
@@ -22,6 +23,7 @@ export function Dropdown({
   onChange,
   filterStyle = false,
   optionAction,
+  className,
 }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -38,7 +40,10 @@ export function Dropdown({
   }, [open]);
 
   return (
-    <div ref={rootRef} className={`kd${filterStyle ? ' cf' : ''}${open ? ' open' : ''}`}>
+    <div
+      ref={rootRef}
+      className={`kd${filterStyle ? ' cf' : ''}${className ? ' ' + className : ''}${open ? ' open' : ''}`}
+    >
       <button
         type="button"
         className="kb"

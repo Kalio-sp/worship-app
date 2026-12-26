@@ -6,13 +6,37 @@ interface LyricBlockProps {
   shift: number;
   preferFlat: boolean | null;
   instrumental: boolean;
+  hideChords?: boolean;
 }
 
-export function LyricBlock({ text, shift, preferFlat, instrumental }: LyricBlockProps) {
+export function LyricBlock({
+  text,
+  shift,
+  preferFlat,
+  instrumental,
+  hideChords = false,
+}: LyricBlockProps) {
+  const plainLines = useMemo(() => {
+    if (!hideChords) return null;
+    return text.split('\n').map((line) => line.replace(/\[[^\]]+\]/g, ''));
+  }, [text, hideChords]);
+
   const lines = useMemo(
-    () => parseLyricText(text, shift, preferFlat, instrumental),
-    [text, shift, preferFlat, instrumental],
+    () => (hideChords ? [] : parseLyricText(text, shift, preferFlat, instrumental)),
+    [text, shift, preferFlat, instrumental, hideChords],
   );
+
+  if (hideChords && plainLines) {
+    return (
+      <>
+        {plainLines.map((line, idx) => (
+          <div key={idx} className="ln">
+            {line.trim() ? line : '\u00A0'}
+          </div>
+        ))}
+      </>
+    );
+  }
 
   return (
     <>
