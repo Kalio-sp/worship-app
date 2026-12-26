@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Dropdown } from '../components/Dropdown';
 import { LyricBlock, layoutChordsInContainer } from '../components/LyricBlock';
 import { useApp } from '../context/AppContext';
@@ -26,20 +26,24 @@ const VIEW_MODE_OPTIONS: Array<{ value: SongViewMode; label: string }> = [
 export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const { me, songs, setOpenFolder, openPickSong } = useApp();
 
   const song = songs.find((x) => x.id === id);
+  const initialKey = (location.state as { initialKey?: string } | null)?.initialKey || '';
 
-  const [selectedKey, setSelectedKey] = useState('');
+  const [selectedKey, setSelectedKey] = useState(() =>
+    initialKey && song?.key && initialKey !== song.key ? initialKey : '',
+  );
   const [viewMode, setViewMode] = useState<SongViewMode>('all');
   const [openAudioIds, setOpenAudioIds] = useState<Record<string, boolean>>({});
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setSelectedKey('');
+    setSelectedKey(initialKey && song?.key && initialKey !== song.key ? initialKey : '');
     setViewMode('all');
     setOpenAudioIds({});
-  }, [id]);
+  }, [id, initialKey, song?.key]);
 
   const shift = selectedKey ? getKeyShift(song?.key, selectedKey) : 0;
   const targetKey = selectedKey || song?.key || '';

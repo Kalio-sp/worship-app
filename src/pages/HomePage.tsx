@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PartBadge } from '../components/PartBadge';
 import { useApp } from '../context/AppContext';
 import { formatDateRu, getUpcomingServices, isServiceNew } from '../domain/chords';
@@ -96,13 +97,21 @@ export function HomePage() {
                       ))}
                       <FieldBox label="Песни">
                         {s.songs && s.songs.length ? (
-                          s.songs.map((z, i) => (
-                            <React.Fragment key={`${z.id}-${i}`}>
-                              {i > 0 && <br />}
-                              {z.title}
-                              {z.key ? ` — ${z.key}` : ''}
-                            </React.Fragment>
-                          ))
+                          <ol className="svc-songs">
+                            {s.songs.map((z, i) => (
+                              <li key={`${z.id}-${i}`}>
+                                <span>{i + 1}. </span>
+                                <Link
+                                  to={`/songs/${z.id}`}
+                                  state={z.key ? { initialKey: z.key } : undefined}
+                                  className="svc-song-link"
+                                >
+                                  {z.title}
+                                </Link>
+                                {z.key ? ` — ${z.key}` : ''}
+                              </li>
+                            ))}
+                          </ol>
                         ) : (
                           '—'
                         )}

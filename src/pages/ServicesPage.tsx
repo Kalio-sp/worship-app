@@ -292,14 +292,17 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
       </div>
 
       <label htmlFor="stm">Время служения</label>
-      <Dropdown
+      <select
         id="stm"
-        fullWidth
-        label={time || '— не выбрано —'}
         value={time}
-        options={SERVICE_TIME_OPTIONS}
-        onChange={setTime}
-      />
+        onChange={(e) => setTime(e.target.value)}
+      >
+        {SERVICE_TIME_OPTIONS.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
 
       <label htmlFor="sh">Ведущий</label>
       <select

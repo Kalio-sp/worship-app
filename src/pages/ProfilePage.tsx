@@ -299,8 +299,12 @@ export function ProfilePage() {
     <div>
       <h2>Личный кабинет</h2>
 
-      <label>ID пользователя</label>
-      <input value={me.uid || '—'} disabled />
+      {isMgr && (
+        <>
+          <label>ID пользователя</label>
+          <input value={me.uid || '—'} disabled />
+        </>
+      )}
 
       <label htmlFor="nm">ФИО</label>
       <input id="nm" value={name} onChange={(e) => setName(e.target.value)} />
