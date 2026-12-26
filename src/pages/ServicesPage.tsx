@@ -255,12 +255,27 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
       />
 
       <label htmlFor="sd">Дата служения *</label>
-      <input
-        id="sd"
-        type="date"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-      />
+      <div className="date-box">
+        <input
+          id="sd"
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          onClick={(e) => {
+            const el = e.currentTarget as HTMLInputElement & { showPicker?: () => void };
+            if (typeof el.showPicker === 'function') {
+              try {
+                el.showPicker();
+              } catch {
+                /* ignore if picker already open or unsupported */
+              }
+            }
+          }}
+        />
+        <span className="date-ico" aria-hidden="true">
+          <i className="ico ico-calendar" />
+        </span>
+      </div>
 
       <label htmlFor="sh">Ведущий</label>
       <select

@@ -53,6 +53,7 @@ $icons-path:'/icons/';
 .ico-note{-webkit-mask-image:url('#{$icons-path}note.svg');mask-image:url('#{$icons-path}note.svg')}
 .ico-grip{-webkit-mask-image:url('#{$icons-path}grip.svg');mask-image:url('#{$icons-path}grip.svg')}
 .ico-gear{-webkit-mask-image:url('#{$icons-path}gear.svg');mask-image:url('#{$icons-path}gear.svg')}
+.ico-calendar{-webkit-mask-image:url('#{$icons-path}calendar.svg');mask-image:url('#{$icons-path}calendar.svg')}
 
 .sa .ico{width:12px;height:12px;vertical-align:0}
 .gear .ico,.eye .ico{width:20px;height:20px;vertical-align:middle}
@@ -152,7 +153,16 @@ label:hover>span.upload-btn{background:color-mix(in srgb,var(--acc) 12%,transpar
 .kd.full button.kb{width:100%;min-width:0;padding:9px 10px;font-weight:500;text-align:left}
 .kd.full button.kb:disabled{cursor:default;opacity:.72}
 .chk-row{margin:4px 0;color:inherit;font-size:15px;cursor:pointer}
-input[type="date"]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+.date-box{position:relative;margin:4px 0 12px}
+.date-box input[type="date"]{margin:0;padding-right:42px;min-height:44px}
+.date-box input[type="date"]::-webkit-calendar-picker-indicator{
+  opacity:0;position:absolute;right:0;top:0;width:44px;height:100%;margin:0;padding:0;cursor:pointer;
+}
+.date-ico{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  pointer-events:none;line-height:0;color:var(--acc);display:inline-flex;align-items:center;
+}
+.date-ico .ico{width:19px;height:19px;vertical-align:0}
 .key-label{order:2;margin-left:auto}
 .kd.vm-dd{order:1}
 .kd.vm-dd button.kb{min-width:185px;white-space:nowrap}
@@ -313,11 +323,7 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   }
 
   input,select,textarea{color-scheme:light}
-  input[type="date"]::-webkit-calendar-picker-indicator{
-    opacity:1;
-    cursor:pointer;
-    filter:brightness(0) saturate(100%) invert(18%) sepia(42%) saturate(2200%) hue-rotate(326deg) brightness(86%) contrast(94%);
-  }
+  .date-ico{color:$logo-maroon}
 
   .box .m,.card .m,#mdl>div .m,.card small{color:#8c3a45}
   .box .st,.box .ln{color:$logo-maroon}
