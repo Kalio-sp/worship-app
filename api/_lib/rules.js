@@ -228,7 +228,16 @@ async function cleanService(ctx, d, base) {
   const has = k => d[k] !== undefined;
   if (has('title') || !base) out.title = str(d.title, 200, 'title', true);
   if (has('date') || !base) { if (typeof d.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) throw invalid('date'); out.date = d.date; }
-  if (has('comment') || !base) out.comment = str(d.comment, 3000, 'comment');
+  if (has('time') || !base) {
+    const tm = d.time === undefined || d.time === null ? '' : str(d.time, 5, 'time');
+    if (tm && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(tm)) throw invalid('time');
+    out.time = tm;
+  }
+  if (has('comment') || !base) {
+    const raw = d.comment === undefined || d.comment === null ? '' : d.comment;
+    if (typeof raw !== 'string' || raw.length > 3000) throw invalid('comment');
+    out.comment = raw.replace(/\r\n?/g, '\n').replace(/[ \t\n]+$/, '');
+  }
   // ведущий
   let hostMember = null;
   if (has('host') || !base) {

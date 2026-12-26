@@ -142,7 +142,12 @@ export function getUpcomingServices(me: Member | null, services: Service[]): Ser
   const until = toStr(new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 14));
   return services
     .filter((z) => isServiceVisible(me, z) && Boolean(z.date) && z.date >= today && z.date <= until)
-    .sort((a, b) => a.date.localeCompare(b.date) || (a.created || 0) - (b.created || 0));
+    .sort(
+      (a, b) =>
+        a.date.localeCompare(b.date) ||
+        (a.time || '').localeCompare(b.time || '') ||
+        (a.created || 0) - (b.created || 0),
+    );
 }
 
 export type InstrumentalToken =

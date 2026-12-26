@@ -25,6 +25,17 @@ type ServiceModalState =
   | { kind: 'confirmDelete'; id: string }
   | null;
 
+const SERVICE_TIME_OPTIONS = (() => {
+  const opts: Array<{ value: string; label: string }> = [{ value: '', label: '— не выбрано —' }];
+  for (let mins = 6 * 60; mins <= 22 * 60; mins += 30) {
+    const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+    const mm = String(mins % 60).padStart(2, '0');
+    const val = `${hh}:${mm}`;
+    opts.push({ value: val, label: val });
+  }
+  return opts;
+})();
+
 function DetailBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div
@@ -75,6 +86,7 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
 
   const [title, setTitle] = useState(existing?.title || '');
   const [date, setDate] = useState(existing?.date || '');
+  const [time, setTime] = useState(existing?.time || '');
   const [hostId, setHostId] = useState(initialHostId);
   const [musicianIds, setMusicianIds] = useState<string[]>(() =>
     (existing?.musicians || []).map((p) => p.id),
@@ -163,13 +175,14 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
     const payload = {
       title: cleanTitle,
       date,
+      time,
       host: hostRef,
       musicians: toUserRefs(musicianIds, 'musician'),
       singers: toUserRefs(singerIds, 'singer'),
       extra: extraRoleNames
         .map((r) => ({ role: r, people: toUserRefs(extraIds[r] || [], r) }))
         .filter((e) => e.people.length > 0),
-      comment: comment.trim(),
+      comment: comment.replace(/\r\n?/g, '\n').replace(/[ \t\n]+$/, ''),
     };
 
     setSaving(true);
@@ -277,6 +290,16 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
           <i className="ico ico-calendar" />
         </span>
       </div>
+
+      <label htmlFor="stm">Время служения</label>
+      <Dropdown
+        id="stm"
+        fullWidth
+        label={time || '— не выбрано —'}
+        value={time}
+        options={SERVICE_TIME_OPTIONS}
+        onChange={setTime}
+      />
 
       <label htmlFor="sh">Ведущий</label>
       <select
@@ -490,7 +513,10 @@ export function ServicesPage() {
             <tbody>
               {visibleServices.map((s) => (
                 <tr key={s.id}>
-                  <td>{formatDateRu(s.date)}</td>
+                  <td>
+                    {formatDateRu(s.date)}
+                    {s.time ? ` · ${s.time}` : ''}
+                  </td>
                   <td>
                     {s.title}
                     {isServiceEnded(s) && (
@@ -534,6 +560,9 @@ export function ServicesPage() {
             </div>
           )}
           <DetailBox label="Дата служения">{formatDateRu(activeService.date)}</DetailBox>
+          {activeService.time && (
+            <DetailBox label="Время служения">{activeService.time}</DetailBox>
+          )}
           <DetailBox label="Название служения">{activeService.title}</DetailBox>
           <DetailBox label="Ведущий">
             {activeService.host ? activeService.host.name : '—'}
@@ -563,7 +592,9 @@ export function ServicesPage() {
             )}
           </DetailBox>
           {activeService.comment && (
-            <DetailBox label="Комментарии">{activeService.comment}</DetailBox>
+            <DetailBox label="Комментарии">
+              <div className="pre-comment">{activeService.comment}</div>
+            </DetailBox>
           )}
           <div className="row" style={{ marginTop: 14 }}>
             <button type="button" data-x="close" onClick={() => setModalState(null)}>

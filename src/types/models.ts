@@ -98,6 +98,7 @@ export interface Service {
   id: string;
   title: string;
   date: string;
+  time?: string;
   host: UserRef | null;
   musicians: UserRef[];
   singers: UserRef[];

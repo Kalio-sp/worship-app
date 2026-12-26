@@ -183,6 +183,7 @@ label:hover>span.upload-btn{background:color-mix(in srgb,var(--acc) 12%,transpar
 .kd.full button.kb{width:100%;min-width:0;padding:9px 10px;font-weight:500;text-align:left}
 .kd.full button.kb:disabled{cursor:default;opacity:.72}
 .chk-row{margin:4px 0;color:inherit;font-size:15px;cursor:pointer}
+.pre-comment{white-space:pre-wrap;tab-size:4;overflow-wrap:anywhere}
 .date-box{position:relative;margin:4px 0 12px}
 .date-box input[type="date"]{margin:0;padding-right:42px;min-height:44px}
 .date-box input[type="date"]::-webkit-calendar-picker-indicator{

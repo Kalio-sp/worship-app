@@ -74,7 +74,10 @@ export function HomePage() {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <PartBadge service={s} />
-                    <div className="acc-d">{formatDateRu(s.date)}</div>
+                    <div className="acc-d">
+                      {formatDateRu(s.date)}
+                      {s.time ? ` · ${s.time}` : ''}
+                    </div>
                   </div>
                 </div>
                 <div className="acc-b">
@@ -104,7 +107,9 @@ export function HomePage() {
                           '—'
                         )}
                       </FieldBox>
-                      <FieldBox label="Комментарии">{s.comment || '—'}</FieldBox>
+                      <FieldBox label="Комментарии">
+                        <div className="pre-comment">{s.comment || '—'}</div>
+                      </FieldBox>
                     </div>
                   </div>
                 </div>
