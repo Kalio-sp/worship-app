@@ -30,20 +30,38 @@ export function SongViewPage() {
   const { me, songs, setOpenFolder, openPickSong } = useApp();
 
   const song = songs.find((x) => x.id === id);
-  const initialKey = (location.state as { initialKey?: string } | null)?.initialKey || '';
+  const navState = location.state as {
+    initialKey?: string;
+    fromHomeServiceId?: string;
+  } | null;
+  const initialKey = navState?.initialKey || '';
+  const fromHomeServiceId = navState?.fromHomeServiceId || '';
 
   const [selectedKey, setSelectedKey] = useState(() =>
     initialKey && song?.key && initialKey !== song.key ? initialKey : '',
   );
   const [viewMode, setViewMode] = useState<SongViewMode>('all');
   const [openAudioIds, setOpenAudioIds] = useState<Record<string, boolean>>({});
+  const [stuck, setStuck] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const stickySentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setSelectedKey(initialKey && song?.key && initialKey !== song.key ? initialKey : '');
     setViewMode('all');
     setOpenAudioIds({});
   }, [id, initialKey, song?.key]);
+
+  useEffect(() => {
+    const sentinel = stickySentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setStuck(!entry.isIntersecting),
+      { threshold: 0 },
+    );
+    obs.observe(sentinel);
+    return () => obs.disconnect();
+  }, [id]);
 
   const shift = selectedKey ? getKeyShift(song?.key, selectedKey) : 0;
   const targetKey = selectedKey || song?.key || '';
@@ -83,7 +101,11 @@ export function SongViewPage() {
       ? { label: 'Песню добавил', name: song.addedBy.name }
       : null;
 
-  const goBackToList = () => {
+  const goBack = () => {
+    if (fromHomeServiceId) {
+      navigate('/', { state: { openServiceId: fromHomeServiceId } });
+      return;
+    }
     if (song.title) setOpenFolder(song.title[0].toUpperCase());
     navigate('/songs', { state: { highlightId: song.id } });
   };
@@ -99,8 +121,9 @@ export function SongViewPage() {
   return (
     <div ref={containerRef}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <button type="button" data-a="bk" onClick={goBackToList}>
-          <i className="ico ico-arrow-left" /> Вернуться к списку
+        <button type="button" data-a="bk" onClick={goBack}>
+          <i className="ico ico-arrow-left" />{' '}
+          {fromHomeServiceId ? 'Вернуться на Главную' : 'Вернуться к списку'}
         </button>
         <span className="row">
           {hasRole(me, 'host') && (
@@ -129,9 +152,10 @@ export function SongViewPage() {
       <h2 style={{ marginTop: 12, color: 'var(--acc)', fontSize: 27 }}>{song.title}</h2>
       {subtitles && <div className="m">{subtitles}</div>}
 
-      <div className="row song-controls" style={{ margin: '12px 0' }}>
-        {song.key && <span className="m key-label">Тональность</span>}
-        {song.key && (
+      <div ref={stickySentinelRef} className="sticky-sentinel" aria-hidden="true" />
+      <div className={`row song-controls${stuck ? ' stuck' : ''}`}>
+        {song.key && viewMode !== 'lyrics' && <span className="m key-label">Тональность</span>}
+        {song.key && viewMode !== 'lyrics' && (
           <Dropdown
             label={targetKey}
             value={targetKey}

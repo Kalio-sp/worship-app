@@ -200,6 +200,21 @@ label:hover>span.upload-btn{background:color-mix(in srgb,var(--acc) 12%,transpar
 .key-label{order:2;margin-left:auto}
 .kd.vm-dd{order:1}
 .kd.vm-dd button.kb{min-width:185px;white-space:nowrap}
+.kd.vm-dd .ko.cur,.kd.vm-dd .ko.base{font-weight:400!important}
+.sticky-sentinel{height:1px;margin-top:4px;pointer-events:none}
+.song-controls{
+  position:sticky;
+  top:var(--sat,0px);
+  z-index:25;
+  background:var(--bg);
+  margin:4px -16px 12px;
+  padding:8px 16px;
+  border-bottom:1px solid transparent;
+  transition:border-color .18s ease;
+}
+.song-controls.stuck{
+  border-bottom-color:var(--line);
+}
 .pbadge{width:26px;height:26px;padding:0;border:0;border-radius:50%;background:$red;color:#fff;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .pbadge.ok{background:$green}
 .lnkb{display:inline-flex;align-items:center;gap:8px;margin:10px 0;padding:7px 12px 9px;border:1px solid var(--chord);border-radius:$radius;color:var(--chord);font-weight:600;text-decoration:none;background:none;cursor:pointer;transition:background-color .18s ease,transform .18s ease}

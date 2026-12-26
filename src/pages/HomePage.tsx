@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { PartBadge } from '../components/PartBadge';
 import { useApp } from '../context/AppContext';
 import { formatDateRu, getUpcomingServices, isServiceNew } from '../domain/chords';
@@ -30,7 +30,15 @@ function PeopleLines({ list }: { list: UserRef[] | undefined }) {
 
 export function HomePage() {
   const { me, services, markServiceSeen } = useApp();
-  const [openId, setOpenId] = useState<string | null | undefined>(undefined);
+  const location = useLocation();
+  const requestedOpenId = (location.state as { openServiceId?: string } | null)?.openServiceId;
+  const [openId, setOpenId] = useState<string | null | undefined>(() => requestedOpenId);
+
+  useEffect(() => {
+    if (requestedOpenId) {
+      setOpenId(requestedOpenId);
+    }
+  }, [requestedOpenId]);
 
   const upcoming = getUpcomingServices(me, services);
   const effectiveOpenId = openId === undefined ? (upcoming[0]?.id ?? null) : openId;
@@ -103,7 +111,10 @@ export function HomePage() {
                                 <span>{i + 1}. </span>
                                 <Link
                                   to={`/songs/${z.id}`}
-                                  state={z.key ? { initialKey: z.key } : undefined}
+                                  state={{
+                                    ...(z.key ? { initialKey: z.key } : {}),
+                                    fromHomeServiceId: s.id,
+                                  }}
                                   className="svc-song-link"
                                 >
                                   {z.title}

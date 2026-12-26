@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { Dropdown } from '../components/Dropdown';
 import { Modal } from '../components/Modal';
 import { PartBadge } from '../components/PartBadge';
@@ -583,13 +583,22 @@ export function ServicesPage() {
           ))}
           <DetailBox label="Песни">
             {activeService.songs && activeService.songs.length ? (
-              activeService.songs.map((z, i) => (
-                <React.Fragment key={`${z.id}-${i}`}>
-                  {i > 0 && <br />}
-                  {z.title}
-                  {z.key ? ` — ${z.key}` : ''}
-                </React.Fragment>
-              ))
+              <ol className="svc-songs">
+                {activeService.songs.map((z, i) => (
+                  <li key={`${z.id}-${i}`}>
+                    <span>{i + 1}. </span>
+                    <Link
+                      to={`/songs/${z.id}`}
+                      state={z.key ? { initialKey: z.key } : undefined}
+                      className="svc-song-link"
+                      onClick={() => setModalState(null)}
+                    >
+                      {z.title}
+                    </Link>
+                    {z.key ? ` — ${z.key}` : ''}
+                  </li>
+                ))}
+              </ol>
             ) : (
               '—'
             )}
