@@ -14,6 +14,8 @@ export function Header() {
     pathname.startsWith('/songs/') && pathname !== '/songs';
   const showBackHome = pathname !== '/' && !isSongDetailOrEdit;
 
+  const serviceSongsMatch = pathname.match(/^\/services\/([^/]+)\/songs$/);
+
   return (
     <>
       <header>
@@ -96,7 +98,11 @@ export function Header() {
           className="back"
           data-a="go"
           data-v="home"
-          onClick={() => navigate('/')}
+          onClick={() =>
+            serviceSongsMatch
+              ? navigate('/', { state: { openServiceId: serviceSongsMatch[1] } })
+              : navigate('/')
+          }
         >
           <i className="ico ico-arrow-left" /> Вернуться на Главную
         </button>

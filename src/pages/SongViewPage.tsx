@@ -29,15 +29,19 @@ export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const { me, songs, setOpenFolder, openPickSong } = useApp();
+  const { me, songs, services, setOpenFolder, openPickSong } = useApp();
 
   const song = songs.find((x) => x.id === id);
   const navState = location.state as {
     initialKey?: string;
     fromHomeServiceId?: string;
+    fromServiceListId?: string;
+    fromServiceSongIdx?: number;
   } | null;
   const initialKey = navState?.initialKey || '';
   const fromHomeServiceId = navState?.fromHomeServiceId || '';
+  const fromServiceListId = navState?.fromServiceListId || '';
+  const fromServiceSongIdx = navState?.fromServiceSongIdx;
 
   const [selectedKey, setSelectedKey] = useState(() =>
     initialKey && song?.key && initialKey !== song.key ? initialKey : '',
@@ -97,13 +101,49 @@ export function SongViewPage() {
       ? { label: 'Песню добавил', name: song.addedBy.name }
       : null;
 
+  const listService = fromServiceListId
+    ? services.find((s) => s.id === fromServiceListId) || null
+    : null;
+  const listServiceSongs = listService
+    ? (listService.songs || []).filter((z) => songs.some((x) => x.id === z.id))
+    : [];
+  const listIdx =
+    fromServiceListId && listServiceSongs.length
+      ? typeof fromServiceSongIdx === 'number' &&
+        listServiceSongs[fromServiceSongIdx]?.id === song.id
+        ? fromServiceSongIdx
+        : listServiceSongs.findIndex((z) => z.id === song.id)
+      : -1;
+  const prevServiceSong = listIdx > 0 ? listServiceSongs[listIdx - 1] : null;
+  const nextServiceSong =
+    listIdx >= 0 && listIdx < listServiceSongs.length - 1
+      ? listServiceSongs[listIdx + 1]
+      : null;
+
   const goBack = () => {
+    if (fromServiceListId) {
+      navigate(`/services/${fromServiceListId}/songs`, {
+        state: { highlightId: song.id },
+      });
+      return;
+    }
     if (fromHomeServiceId) {
       navigate('/', { state: { openServiceId: fromHomeServiceId } });
       return;
     }
     if (song.title) setOpenFolder(song.title[0].toUpperCase());
     navigate('/songs', { state: { highlightId: song.id } });
+  };
+
+  const goServiceSong = (target: { id: string; key?: string }, idx: number) => {
+    navigate(`/songs/${target.id}`, {
+      state: {
+        ...(target.key ? { initialKey: target.key } : {}),
+        fromServiceListId,
+        fromServiceSongIdx: idx,
+      },
+    });
+    window.scrollTo(0, 0);
   };
 
   const handleDownloadPdf = async (lyricsOnly: boolean) => {
@@ -122,34 +162,86 @@ export function SongViewPage() {
 
   return (
     <div ref={containerRef}>
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <button type="button" data-a="bk" onClick={goBack}>
-          <i className="ico ico-arrow-left" />{' '}
-          {fromHomeServiceId ? 'Вернуться на Главную' : 'Вернуться к списку'}
-        </button>
-        <span className="row">
-          {hasRole(me, 'host') && (
-            <button
-              type="button"
-              className="tl tl2"
-              data-a="tolist"
-              data-v={song.id}
-              onClick={() => openPickSong(song.id, targetKey)}
-            >
-              Добавить в список
+      {fromServiceListId ? (
+        <>
+          <div className="song-list-nav">
+            <button type="button" data-a="bk" onClick={goBack}>
+              <i className="ico ico-arrow-left" /> Перейти к списку
             </button>
+            {prevServiceSong && (
+              <button
+                type="button"
+                data-a="prevsong"
+                onClick={() => goServiceSong(prevServiceSong, listIdx - 1)}
+              >
+                Предыдущая песня
+              </button>
+            )}
+            {nextServiceSong && (
+              <button
+                type="button"
+                data-a="nextsong"
+                onClick={() => goServiceSong(nextServiceSong, listIdx + 1)}
+              >
+                Следующая песня
+              </button>
+            )}
+          </div>
+          {(hasRole(me, 'host') || canEditSongs(me)) && (
+            <div className="row" style={{ marginTop: 8, justifyContent: 'flex-end' }}>
+              {hasRole(me, 'host') && (
+                <button
+                  type="button"
+                  className="tl tl2"
+                  data-a="tolist"
+                  data-v={song.id}
+                  onClick={() => openPickSong(song.id, targetKey)}
+                >
+                  Добавить в список
+                </button>
+              )}
+              {canEditSongs(me) && (
+                <button
+                  type="button"
+                  data-a="edit"
+                  onClick={() => navigate(`/songs/${song.id}/edit`)}
+                >
+                  Изменить
+                </button>
+              )}
+            </div>
           )}
-          {canEditSongs(me) && (
-            <button
-              type="button"
-              data-a="edit"
-              onClick={() => navigate(`/songs/${song.id}/edit`)}
-            >
-              Изменить
-            </button>
-          )}
-        </span>
-      </div>
+        </>
+      ) : (
+        <div className="row" style={{ justifyContent: 'space-between' }}>
+          <button type="button" data-a="bk" onClick={goBack}>
+            <i className="ico ico-arrow-left" />{' '}
+            {fromHomeServiceId ? 'Вернуться на Главную' : 'Вернуться к списку'}
+          </button>
+          <span className="row">
+            {hasRole(me, 'host') && (
+              <button
+                type="button"
+                className="tl tl2"
+                data-a="tolist"
+                data-v={song.id}
+                onClick={() => openPickSong(song.id, targetKey)}
+              >
+                Добавить в список
+              </button>
+            )}
+            {canEditSongs(me) && (
+              <button
+                type="button"
+                data-a="edit"
+                onClick={() => navigate(`/songs/${song.id}/edit`)}
+              >
+                Изменить
+              </button>
+            )}
+          </span>
+        </div>
+      )}
 
       <h2 style={{ marginTop: 12, color: 'var(--acc)', fontSize: 27 }}>{song.title}</h2>
       {subtitles && <div className="m">{subtitles}</div>}

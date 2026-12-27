@@ -5,10 +5,25 @@ import { useApp } from '../context/AppContext';
 import { formatDateRu, getUpcomingServices, isServiceNew } from '../domain/chords';
 import type { UserRef } from '../types/models';
 
-function FieldBox({ label, children }: { label: string; children: React.ReactNode }) {
+function FieldBox({
+  label,
+  headerRight,
+  children,
+}: {
+  label: string;
+  headerRight?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <div className="fr" style={{ margin: '8px 0 0', padding: '8px 12px' }}>
-      <div className="detail-title">{label}</div>
+      {headerRight ? (
+        <div className="fr-head">
+          <div className="detail-title">{label}</div>
+          {headerRight}
+        </div>
+      ) : (
+        <div className="detail-title">{label}</div>
+      )}
       <div>{children}</div>
     </div>
   );
@@ -103,7 +118,19 @@ export function HomePage() {
                           <PeopleLines list={ex.people} />
                         </FieldBox>
                       ))}
-                      <FieldBox label="Песни">
+                      <FieldBox
+                        label="Песни"
+                        headerRight={
+                          <Link
+                            to={`/services/${s.id}/songs`}
+                            className="svc-list-btn"
+                            data-a="svcsongs"
+                            data-v={s.id}
+                          >
+                            Перейти к списку
+                          </Link>
+                        }
+                      >
                         {s.songs && s.songs.length ? (
                           <ol className="svc-songs">
                             {s.songs.map((z, i) => (

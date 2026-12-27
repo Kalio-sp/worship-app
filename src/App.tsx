@@ -12,6 +12,7 @@ import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ServicesPage } from './pages/ServicesPage';
+import { ServiceSongsPage } from './pages/ServiceSongsPage';
 import { SongEditPage } from './pages/SongEditPage';
 import { SongsPage } from './pages/SongsPage';
 import { SongViewPage } from './pages/SongViewPage';
@@ -60,6 +61,7 @@ function AppShell() {
             <Route path="/songs/:id" element={<SongViewPage />} />
             <Route path="/songs/:id/edit" element={<SongEditPage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:serviceId/songs" element={<ServiceSongsPage />} />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
