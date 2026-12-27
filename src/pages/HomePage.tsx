@@ -8,7 +8,7 @@ import type { UserRef } from '../types/models';
 function FieldBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="fr" style={{ margin: '8px 0 0', padding: '8px 12px' }}>
-      <div className="m">{label}</div>
+      <div className="detail-title">{label}</div>
       <div>{children}</div>
     </div>
   );
@@ -78,8 +78,8 @@ export function HomePage() {
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: 17 }}>{s.title}</div>
-                    <div className="m">{s.host ? s.host.name : '—'}</div>
+                    <div style={{ fontWeight: 700, fontSize: 19 }}>{s.title}</div>
+                    <div className="acc-host">{s.host ? s.host.name : '—'}</div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <PartBadge service={s} />
