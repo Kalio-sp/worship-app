@@ -184,11 +184,11 @@ select:disabled{appearance:none;-webkit-appearance:none;background-image:none;op
 .song-step-nav{display:inline-flex;align-items:stretch;gap:4px;margin-left:auto}
 @media (max-width:640px){
   .song-list-nav{gap:8px;flex-wrap:nowrap}
-  .song-list-nav>button{flex:1 1 0;min-width:0;padding:7px 6px 8px;line-height:1.25;text-align:center}
-  .song-list-nav>button:only-child{flex:0 0 auto;padding:7px 12px 9px}
-  .song-step-nav{display:flex;flex:1 1 0;min-width:0;gap:4px;margin-left:0}
-  .song-step-nav.both{flex:2 1 0}
-  .song-step-nav button{flex:1 1 0;min-width:0;padding:7px 5px 8px;line-height:1.25;text-align:center}
+  .song-list-nav>button{flex:0 0 auto;white-space:nowrap}
+  .song-step-nav{display:inline-flex;flex:0 0 auto;gap:6px;margin-left:auto}
+  .song-step-nav .step-lbl{display:none}
+  .song-step-nav button{min-width:42px;padding:7px 10px 8px}
+  .song-step-nav .ico{width:18px;height:18px}
 }
 .svt{--fill:color-mix(in srgb,color-mix(in srgb,var(--acc) 14%,var(--bg)) 30%,transparent)}
 .svt tr:nth-child(even) td{background:var(--fill)}

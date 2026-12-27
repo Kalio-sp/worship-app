@@ -174,18 +174,24 @@ export function SongViewPage() {
                   <button
                     type="button"
                     data-a="prevsong"
+                    aria-label="Предыдущая песня"
+                    title="Предыдущая песня"
                     onClick={() => goServiceSong(prevServiceSong, listIdx - 1)}
                   >
-                    <i className="ico ico-chevrons-left" /> Предыдущая песня
+                    <i className="ico ico-chevrons-left" />
+                    <span className="step-lbl">Предыдущая песня</span>
                   </button>
                 )}
                 {nextServiceSong && (
                   <button
                     type="button"
                     data-a="nextsong"
+                    aria-label="Следующая песня"
+                    title="Следующая песня"
                     onClick={() => goServiceSong(nextServiceSong, listIdx + 1)}
                   >
-                    Следующая песня <i className="ico ico-chevrons-right" />
+                    <span className="step-lbl">Следующая песня</span>
+                    <i className="ico ico-chevrons-right" />
                   </button>
                 )}
               </span>
