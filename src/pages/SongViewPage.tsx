@@ -37,16 +37,21 @@ export function SongViewPage() {
     fromHomeServiceId?: string;
     fromServiceListId?: string;
     fromServiceSongIdx?: number;
+    initialViewMode?: SongViewMode;
   } | null;
   const initialKey = navState?.initialKey || '';
   const fromHomeServiceId = navState?.fromHomeServiceId || '';
   const fromServiceListId = navState?.fromServiceListId || '';
   const fromServiceSongIdx = navState?.fromServiceSongIdx;
+  const initialViewMode: SongViewMode =
+    navState?.initialViewMode === 'chords' || navState?.initialViewMode === 'lyrics'
+      ? navState.initialViewMode
+      : 'all';
 
   const [selectedKey, setSelectedKey] = useState(() =>
     initialKey && song?.key && initialKey !== song.key ? initialKey : '',
   );
-  const [viewMode, setViewMode] = useState<SongViewMode>('all');
+  const [viewMode, setViewMode] = useState<SongViewMode>(() => initialViewMode);
   const [openAudioIds, setOpenAudioIds] = useState<Record<string, boolean>>({});
   const [stuck, setStuck] = useState(false);
   const [dlModalOpen, setDlModalOpen] = useState(false);
@@ -55,9 +60,9 @@ export function SongViewPage() {
 
   useEffect(() => {
     setSelectedKey(initialKey && song?.key && initialKey !== song.key ? initialKey : '');
-    setViewMode('all');
+    setViewMode(initialViewMode);
     setOpenAudioIds({});
-  }, [id, initialKey, song?.key]);
+  }, [id, initialKey, initialViewMode, song?.key]);
 
   useEffect(() => {
     const sentinel = stickySentinelRef.current;
@@ -141,6 +146,7 @@ export function SongViewPage() {
         ...(target.key ? { initialKey: target.key } : {}),
         fromServiceListId,
         fromServiceSongIdx: idx,
+        initialViewMode: viewMode,
       },
     });
     window.scrollTo(0, 0);
