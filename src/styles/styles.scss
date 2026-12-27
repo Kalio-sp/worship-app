@@ -46,6 +46,7 @@ $icons-path:'/icons/';
 .ico-headphones{-webkit-mask-image:url('#{$icons-path}headphones.svg');mask-image:url('#{$icons-path}headphones.svg')}
 .ico-arrow-up-right{-webkit-mask-image:url('#{$icons-path}arrow-up-right.svg');mask-image:url('#{$icons-path}arrow-up-right.svg')}
 .ico-arrow-left{-webkit-mask-image:url('#{$icons-path}arrow-left.svg');mask-image:url('#{$icons-path}arrow-left.svg')}
+.ico-arrow-right{-webkit-mask-image:url('#{$icons-path}arrow-right.svg');mask-image:url('#{$icons-path}arrow-right.svg')}
 .ico-chevron-up{-webkit-mask-image:url('#{$icons-path}chevron-up.svg');mask-image:url('#{$icons-path}chevron-up.svg')}
 .ico-chevron-down{-webkit-mask-image:url('#{$icons-path}chevron-down.svg');mask-image:url('#{$icons-path}chevron-down.svg')}
 .ico-chevrons-left{-webkit-mask-image:url('#{$icons-path}chevrons-left.svg');mask-image:url('#{$icons-path}chevrons-left.svg')}
@@ -128,7 +129,7 @@ button{background:none;border:1px solid var(--line);border-radius:$radius-sm;pad
 header{flex-wrap:wrap;row-gap:12px}
 header>div{flex:1 1 100%}
 header nav{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:6px}
-button,.lnkb,.svc-list-btn,label>span.upload-btn,.tl.tl2,button.flagb{font-size:13px}
+button,.lnkb,label>span.upload-btn,.tl.tl2,button.flagb{font-size:13px}
 header nav button{flex:1 1 0;min-width:0;padding:8px 8px;margin:2px 0;font-size:16px;line-height:1.25;white-space:nowrap}
 header nav button.gear{flex:0 0 46px;padding:8px 10px}
 header nav.nav-mgr,header nav.nav-host{flex-wrap:wrap}
@@ -171,12 +172,13 @@ select:disabled{appearance:none;-webkit-appearance:none;background-image:none;op
 .fr{background:var(--bg);border:1px solid color-mix(in srgb,var(--chord) 50%,transparent);border-radius:$radius}
 .fr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .svc-list-btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:3px 10px 4px;border:1px solid var(--acc);border-radius:$radius-sm;
-  color:var(--acc);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;
-  transition:background-color .18s ease,opacity .18s ease,transform .18s ease;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:0;border:0;background:none;
+  color:var(--acc);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;
+  transition:opacity .18s ease,transform .18s ease;
 }
-.svc-list-btn:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.svc-list-btn .ico{width:15px;height:15px;vertical-align:0}
+.svc-list-btn:hover{opacity:.78}
 .svc-list-btn:active{transform:scale(.96)}
 .song-list-nav{display:flex;align-items:stretch;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .song-list-nav button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
@@ -392,7 +394,6 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   // Все кнопки — цветом креста (#efb956) с бордовым текстом и рамкой в стиле лого
   button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw),
   .lnkb,
-  .svc-list-btn,
   label>span.upload-btn{
     background-color:$logo-gold!important;
     color:$logo-maroon!important;
@@ -407,8 +408,6 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
   .lnkb:hover,
   .lnkb:active,
-  .svc-list-btn:hover,
-  .svc-list-btn:active,
   label:hover>span.upload-btn{
     background-color:$logo-gold-soft!important;
     border-color:$logo-border-outer!important;
@@ -502,7 +501,6 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
 :root[data-theme="light"]{
   button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw),
   .lnkb,
-  .svc-list-btn,
   label>span.upload-btn{
     background-color:var(--acc)!important;
     border-color:var(--acc)!important;
@@ -514,8 +512,6 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
   .lnkb:hover,
   .lnkb:active,
-  .svc-list-btn:hover,
-  .svc-list-btn:active,
   label:hover>span.upload-btn,
   .kd.open button.kb{
     background-color:color-mix(in srgb,var(--acc) 80%,transparent)!important;

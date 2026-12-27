@@ -128,7 +128,7 @@ export function HomePage() {
                               data-a="svcsongs"
                               data-v={s.id}
                             >
-                              Перейти к списку
+                              Перейти к списку <i className="ico ico-arrow-right" />
                             </Link>
                           ) : undefined
                         }
