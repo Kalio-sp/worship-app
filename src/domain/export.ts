@@ -1,6 +1,7 @@
 import { apiClient } from '../api/client';
 import type { Song } from '../types/models';
 import {
+  isChordsSection,
   isFileSection,
   isInstrumentalSection,
   isLinkSection,
@@ -19,7 +20,12 @@ interface PdfLine {
   ins?: boolean;
 }
 
-function renderSongCanvas(song: Song, shift: number, selectedKey?: string): HTMLCanvasElement {
+function renderSongCanvas(
+  song: Song,
+  shift: number,
+  selectedKey?: string,
+  lyricsOnly = false,
+): HTMLCanvasElement {
   const sk = selectedKey || '';
   const targetKey = sk || song.key || '';
   const preferFlat = sk ? sk.includes('b') || sk === 'F' : null;
@@ -44,7 +50,10 @@ function renderSongCanvas(song: Song, shift: number, selectedKey?: string): HTML
 
   g.fillStyle = '#444';
   g.font = `28px ${FF}`;
-  g.fillText(`Тональность: ${targetKey || '—'}     BPM: ${song.bpm || '—'}`, M, M + 96);
+  const metaLine = lyricsOnly
+    ? `BPM: ${song.bpm || '—'}`
+    : `Тональность: ${targetKey || '—'}     BPM: ${song.bpm || '—'}`;
+  g.fillText(metaLine, M, M + 96);
 
   g.strokeStyle = '#999';
   g.lineWidth = 2;
@@ -58,19 +67,36 @@ function renderSongCanvas(song: Song, shift: number, selectedKey?: string): HTML
   const availW = W - 2 * M;
   const lines: PdfLine[] = [];
 
-  for (const sec of (song.sections || []).filter((z) => !isLinkSection(z.t) && !isFileSection(z.t))) {
-    const ins = isInstrumentalSection(sec.t);
+  const filteredSections = (song.sections || []).filter((z) => {
+    if (isLinkSection(z.t) || isFileSection(z.t)) return false;
+    if (lyricsOnly) {
+      if (isChordsSection(z.t)) return false;
+      if (isInstrumentalSection(z.t)) {
+        const plain = (z.x || '').replace(/\[[^\]]+\]/g, '').replace(/[|:\s]+/g, '');
+        return plain.length > 0;
+      }
+    }
+    return true;
+  });
+
+  for (const sec of filteredSections) {
+    const ins = !lyricsOnly && isInstrumentalSection(sec.t);
     lines.push({ h: sec.t });
     for (const line of (sec.x || '').split('\n')) {
       const parts: PdfLinePart[] = [];
-      line.split(/(\[[^\]]+\])/).forEach((p, i) => {
-        if (i % 2) {
-          parts.push({ c: transposeChord(p.slice(1, -1).trim(), shift, preferFlat) });
-        } else {
-          const text = !ins && i > 0 ? p.replace(/^[ \t]+/, '') : p;
-          if (text) parts.push({ t: text });
-        }
-      });
+      if (lyricsOnly) {
+        const plain = line.replace(/\[[^\]]+\]/g, '');
+        if (plain.trim()) parts.push({ t: plain });
+      } else {
+        line.split(/(\[[^\]]+\])/).forEach((p, i) => {
+          if (i % 2) {
+            parts.push({ c: transposeChord(p.slice(1, -1).trim(), shift, preferFlat) });
+          } else {
+            const text = !ins && i > 0 ? p.replace(/^[ \t]+/, '') : p;
+            if (text) parts.push({ t: text });
+          }
+        });
+      }
       lines.push({ parts, ins });
     }
   }
@@ -150,17 +176,28 @@ function renderSongCanvas(song: Song, shift: number, selectedKey?: string): HTML
   return canvas;
 }
 
-async function buildSongPdfBuffer(song: Song, shift: number, selectedKey?: string): Promise<ArrayBuffer> {
+async function buildSongPdfBuffer(
+  song: Song,
+  shift: number,
+  selectedKey?: string,
+  lyricsOnly = false,
+): Promise<ArrayBuffer> {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-  const canvas = renderSongCanvas(song, shift, selectedKey);
+  const canvas = renderSongCanvas(song, shift, selectedKey, lyricsOnly);
   doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
   return doc.output('arraybuffer');
 }
 
-export async function downloadSongPdf(song: Song, shift: number, selectedKey?: string): Promise<void> {
-  const buf = await buildSongPdfBuffer(song, shift, selectedKey);
-  saveFile(`${safeFilename(song.title)}.pdf`, buf);
+export async function downloadSongPdf(
+  song: Song,
+  shift: number,
+  selectedKey?: string,
+  lyricsOnly = false,
+): Promise<void> {
+  const buf = await buildSongPdfBuffer(song, shift, selectedKey, lyricsOnly);
+  const suffix = lyricsOnly ? ' (только слова)' : '';
+  saveFile(`${safeFilename(song.title)}${suffix}.pdf`, buf);
 }
 
 export async function downloadAllSongsZip(

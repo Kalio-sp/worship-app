@@ -187,8 +187,13 @@ label:hover>span.upload-btn{background:color-mix(in srgb,var(--acc) 12%,transpar
 .svc-songs{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .svc-song-link{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 .svc-song-link:hover{opacity:.8}
-.date-box{position:relative;margin:4px 0 12px}
-.date-box input[type="date"]{margin:0;padding-right:42px;min-height:44px}
+.date-box{position:relative;width:100%;max-width:100%;margin:4px 0 12px}
+.date-box input[type="date"]{
+  display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  -webkit-appearance:none;appearance:none;
+  margin:0;padding:9px 42px 9px 10px;min-height:44px;text-align:left;
+}
+.date-box input[type="date"]::-webkit-date-and-time-value{text-align:left}
 .date-box input[type="date"]::-webkit-calendar-picker-indicator{
   opacity:0;position:absolute;right:0;top:0;width:44px;height:100%;margin:0;padding:0;cursor:pointer;
 }

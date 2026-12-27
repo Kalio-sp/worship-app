@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Dropdown } from '../components/Dropdown';
 import { LyricBlock, layoutChordsInContainer } from '../components/LyricBlock';
+import { Modal } from '../components/Modal';
 import { useApp } from '../context/AppContext';
 import {
   KEYS,
@@ -43,6 +44,7 @@ export function SongViewPage() {
   const [viewMode, setViewMode] = useState<SongViewMode>('all');
   const [openAudioIds, setOpenAudioIds] = useState<Record<string, boolean>>({});
   const [stuck, setStuck] = useState(false);
+  const [dlModalOpen, setDlModalOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const stickySentinelRef = useRef<HTMLDivElement>(null);
 
@@ -110,9 +112,15 @@ export function SongViewPage() {
     navigate('/songs', { state: { highlightId: song.id } });
   };
 
-  const handleDownloadPdf = async () => {
+  const handleDownloadPdf = async (lyricsOnly: boolean) => {
+    setDlModalOpen(false);
     try {
-      await downloadSongPdf(song, shift, selectedKey || undefined);
+      await downloadSongPdf(
+        song,
+        lyricsOnly ? 0 : shift,
+        lyricsOnly ? undefined : selectedKey || undefined,
+        lyricsOnly,
+      );
     } catch {
       alert('Не удалось сформировать PDF');
     }
@@ -254,7 +262,7 @@ export function SongViewPage() {
       })}
 
       <div className="row" style={{ marginTop: 24, justifyContent: 'space-between' }}>
-        <button type="button" data-a="dlsong" onClick={() => void handleDownloadPdf()}>
+        <button type="button" data-a="dlsong" onClick={() => setDlModalOpen(true)}>
           Скачать песню
         </button>
         {isManager(me) && authorInfo && (
@@ -263,6 +271,29 @@ export function SongViewPage() {
           </div>
         )}
       </div>
+
+      {dlModalOpen && (
+        <Modal onClose={() => setDlModalOpen(false)} align="center">
+          <h2 style={{ fontSize: 18, marginBottom: 14 }}>Скачать песню</h2>
+          <div className="row">
+            <button
+              type="button"
+              className="p"
+              data-x="dl_all"
+              onClick={() => void handleDownloadPdf(false)}
+            >
+              Слова с аккордами
+            </button>
+            <button
+              type="button"
+              data-x="dl_lyrics"
+              onClick={() => void handleDownloadPdf(true)}
+            >
+              Только слова
+            </button>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }
