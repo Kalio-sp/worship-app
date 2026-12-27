@@ -168,23 +168,27 @@ export function SongViewPage() {
             <button type="button" data-a="bk" onClick={goBack}>
               <i className="ico ico-arrow-left" /> Перейти к списку
             </button>
-            {prevServiceSong && (
-              <button
-                type="button"
-                data-a="prevsong"
-                onClick={() => goServiceSong(prevServiceSong, listIdx - 1)}
-              >
-                Предыдущая песня
-              </button>
-            )}
-            {nextServiceSong && (
-              <button
-                type="button"
-                data-a="nextsong"
-                onClick={() => goServiceSong(nextServiceSong, listIdx + 1)}
-              >
-                Следующая песня
-              </button>
+            {(prevServiceSong || nextServiceSong) && (
+              <span className={`song-step-nav${prevServiceSong && nextServiceSong ? ' both' : ''}`}>
+                {prevServiceSong && (
+                  <button
+                    type="button"
+                    data-a="prevsong"
+                    onClick={() => goServiceSong(prevServiceSong, listIdx - 1)}
+                  >
+                    <i className="ico ico-chevrons-left" /> Предыдущая песня
+                  </button>
+                )}
+                {nextServiceSong && (
+                  <button
+                    type="button"
+                    data-a="nextsong"
+                    onClick={() => goServiceSong(nextServiceSong, listIdx + 1)}
+                  >
+                    Следующая песня <i className="ico ico-chevrons-right" />
+                  </button>
+                )}
+              </span>
             )}
           </div>
           {(hasRole(me, 'host') || canEditSongs(me)) && (

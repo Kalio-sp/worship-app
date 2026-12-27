@@ -48,6 +48,8 @@ $icons-path:'/icons/';
 .ico-arrow-left{-webkit-mask-image:url('#{$icons-path}arrow-left.svg');mask-image:url('#{$icons-path}arrow-left.svg')}
 .ico-chevron-up{-webkit-mask-image:url('#{$icons-path}chevron-up.svg');mask-image:url('#{$icons-path}chevron-up.svg')}
 .ico-chevron-down{-webkit-mask-image:url('#{$icons-path}chevron-down.svg');mask-image:url('#{$icons-path}chevron-down.svg')}
+.ico-chevrons-left{-webkit-mask-image:url('#{$icons-path}chevrons-left.svg');mask-image:url('#{$icons-path}chevrons-left.svg')}
+.ico-chevrons-right{-webkit-mask-image:url('#{$icons-path}chevrons-right.svg');mask-image:url('#{$icons-path}chevrons-right.svg')}
 .ico-check{-webkit-mask-image:url('#{$icons-path}check.svg');mask-image:url('#{$icons-path}check.svg')}
 .ico-x{-webkit-mask-image:url('#{$icons-path}x.svg');mask-image:url('#{$icons-path}x.svg')}
 .ico-note{-webkit-mask-image:url('#{$icons-path}note.svg');mask-image:url('#{$icons-path}note.svg')}
@@ -176,12 +178,17 @@ select:disabled{appearance:none;-webkit-appearance:none;background-image:none;op
 }
 .svc-list-btn:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .svc-list-btn:active{transform:scale(.96)}
-.song-list-nav{display:flex;align-items:stretch;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.song-list-nav{display:flex;align-items:stretch;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .song-list-nav button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.song-list-nav .ico{width:16px;height:16px;vertical-align:0}
+.song-step-nav{display:inline-flex;align-items:stretch;gap:4px;margin-left:auto}
 @media (max-width:640px){
-  .song-list-nav{gap:6px;flex-wrap:nowrap}
-  .song-list-nav button{flex:1 1 0;min-width:0;padding:7px 6px 8px;line-height:1.25;text-align:center}
-  .song-list-nav button:only-child{flex:0 0 auto;padding:7px 12px 9px}
+  .song-list-nav{gap:8px;flex-wrap:nowrap}
+  .song-list-nav>button{flex:1 1 0;min-width:0;padding:7px 6px 8px;line-height:1.25;text-align:center}
+  .song-list-nav>button:only-child{flex:0 0 auto;padding:7px 12px 9px}
+  .song-step-nav{display:flex;flex:1 1 0;min-width:0;gap:4px;margin-left:0}
+  .song-step-nav.both{flex:2 1 0}
+  .song-step-nav button{flex:1 1 0;min-width:0;padding:7px 5px 8px;line-height:1.25;text-align:center}
 }
 .svt{--fill:color-mix(in srgb,color-mix(in srgb,var(--acc) 14%,var(--bg)) 30%,transparent)}
 .svt tr:nth-child(even) td{background:var(--fill)}
