@@ -171,7 +171,7 @@ export function SongViewPage() {
           />
         )}
         {song.bpm && (
-          <span className="cnt" style={{ padding: '2px 10px' }}>
+          <span className="cnt">
             {song.bpm} bpm
           </span>
         )}

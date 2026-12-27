@@ -142,6 +142,7 @@ header nav.nav-host button[data-v="svc"]{flex:1 1 100%;order:3}
 .kd:not(.cf):not(.vm-dd){margin-left:auto}
 .kd:not(.cf) button.kb{min-width:64px;gap:6px;padding:7px 9px 9px}
 .kd.vm-dd button.kb{min-width:auto;gap:6px;padding:7px 10px 9px}
+.song-controls .cnt{font-size:13px}
 }
 button.p{background:var(--acc);border-color:var(--acc);color:var(--on,#fff)}
 button.on{border-color:var(--acc);color:var(--acc)}
@@ -230,6 +231,14 @@ label:hover>span.upload-btn{background:color-mix(in srgb,var(--acc) 12%,transpar
 }
 .song-controls.stuck{
   border-bottom-color:var(--line);
+}
+.song-controls .cnt{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:stretch;
+  padding:6px 10px 8px;
+  white-space:nowrap;
 }
 .pbadge{width:26px;height:26px;padding:0;border:0;border-radius:50%;background:$red;color:#fff;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .pbadge.ok{background:$green}
