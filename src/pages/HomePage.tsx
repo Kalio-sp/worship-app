@@ -121,14 +121,16 @@ export function HomePage() {
                       <FieldBox
                         label="Песни"
                         headerRight={
-                          <Link
-                            to={`/services/${s.id}/songs`}
-                            className="svc-list-btn"
-                            data-a="svcsongs"
-                            data-v={s.id}
-                          >
-                            Перейти к списку
-                          </Link>
+                          s.songs && s.songs.length > 0 ? (
+                            <Link
+                              to={`/services/${s.id}/songs`}
+                              className="svc-list-btn"
+                              data-a="svcsongs"
+                              data-v={s.id}
+                            >
+                              Перейти к списку
+                            </Link>
+                          ) : undefined
                         }
                       >
                         {s.songs && s.songs.length ? (
