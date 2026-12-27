@@ -23,6 +23,15 @@ export function Modal({ onClose, align = 'center', children }: ModalProps) {
       }}
     >
       <div className={`mdl-box ${align === 'left' ? 'ml' : 'mc'}`}>
+        <button
+          type="button"
+          className="mdl-close"
+          aria-label="Закрыть"
+          title="Закрыть"
+          onClick={onClose}
+        >
+          <i className="ico ico-x" />
+        </button>
         {children}
       </div>
     </div>

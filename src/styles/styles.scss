@@ -255,7 +255,28 @@ input[type=text],input[type=password],input[type=search],input:not([type]),texta
   padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));
   z-index:50;
 }
-#mdl .mdl-box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:420px;width:100%;max-height:calc(100dvh - 32px - var(--sat) - var(--sab));overflow:auto}
+#mdl .mdl-box{position:relative;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:420px;width:100%;max-height:calc(100dvh - 32px - var(--sat) - var(--sab));overflow:auto}
+#mdl .mdl-box button.mdl-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:32px;
+  height:32px;
+  padding:0;
+  border:1.5px solid var(--acc);
+  border-radius:50%!important;
+  color:var(--acc);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:0;
+  z-index:2;
+}
+#mdl .mdl-box button.mdl-close .ico{width:15px;height:15px;vertical-align:0}
+#mdl .mdl-box button.mdl-close:not(:disabled):hover{transform:none}
+#mdl .mdl-box button.mdl-close:not(:disabled):active{transform:scale(.92)}
+#mdl .ml>h2:first-of-type{padding-right:38px}
+#mdl .mc>h2:first-of-type{padding-left:38px;padding-right:38px}
 #mdl .mc{text-align:center}
 #mdl .mc .row{justify-content:center}
 #mdl .ml{text-align:left}
