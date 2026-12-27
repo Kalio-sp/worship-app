@@ -596,7 +596,7 @@ export function UsersPage() {
             ],
           ].map(([label, val]) => (
             <div key={String(label)} style={{ margin: '8px 0' }}>
-              <div className="m">{label}</div>
+              <div className="detail-title">{label}</div>
               <div>{val || '—'}</div>
             </div>
           ))}

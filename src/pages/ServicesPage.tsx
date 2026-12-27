@@ -46,7 +46,7 @@ function DetailBox({ label, children }: { label: string; children: React.ReactNo
         padding: '8px 12px',
       }}
     >
-      <div className="m">{label}</div>
+      <div className="detail-title">{label}</div>
       <div>{children}</div>
     </div>
   );

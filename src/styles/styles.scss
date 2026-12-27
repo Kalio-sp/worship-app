@@ -117,7 +117,7 @@ header{flex-wrap:wrap;row-gap:12px}
 header>div{flex:1 1 100%}
 header nav{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:6px}
 button,.lnkb,label>span.upload-btn,.tl.tl2,button.flagb{font-size:13px}
-header nav button{flex:1 1 0;min-width:0;padding:8px 8px;font-size:16px;line-height:1.25;white-space:nowrap}
+header nav button{flex:1 1 0;min-width:0;padding:8px 8px;margin:2px 0;font-size:16px;line-height:1.25;white-space:nowrap}
 header nav button.gear{flex:0 0 46px;padding:8px 10px}
 header nav.nav-mgr,header nav.nav-host{flex-wrap:wrap}
 header nav.nav-mgr button[data-v="songs"]{flex:1 1 30%}
@@ -170,7 +170,7 @@ button.kb:not(:disabled):hover,button.kb:not(:disabled):active{transform:none;fi
 .kd.open .kl{display:block}
 .ko{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--fg);transition:background-color .15s ease}
 .ko:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
-.ko.base,.ko.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:700}
+.ko.base,.ko.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:400}
 button[data-a="out"]{color:$red;border-color:$red}
 button[data-a="out"]:not(:disabled):hover{background:rgba(198,40,40,.12)!important;border-color:$red!important}
 .foldon{background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:var(--acc);color:var(--acc)}
@@ -205,7 +205,7 @@ label:hover>span.upload-btn{background:color-mix(in srgb,var(--acc) 12%,transpar
 .key-label{order:2;margin-left:auto}
 .kd.vm-dd{order:1}
 .kd.vm-dd button.kb{min-width:185px;white-space:nowrap}
-.kd.vm-dd .ko.cur,.kd.vm-dd .ko.base{font-weight:400!important}
+.detail-title{color:var(--acc);font-size:13px;font-weight:600}
 .sticky-sentinel{height:1px;margin-top:4px;pointer-events:none}
 .song-controls{
   position:sticky;
@@ -386,7 +386,7 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
 
   .box .m,.card .m,#mdl>div .m,.card small{color:#8c3a45}
   .box .st,.box .ln{color:$logo-maroon}
-  .box .c,.box .ic{color:#a84917}
+  .box .c,.box .ic,#mdl>div .detail-title{color:#a84917}
   #mdl>div h2,#mdl>div label,#mdl>div span,#mdl>div .chk-row{color:$logo-maroon}
   #mdl>div .pk{border:1.5px solid rgba(125,37,49,.35);background:#fffaf1;color:$logo-maroon}
   #mdl>div input[type="checkbox"],#mdl>div input[type="radio"]{box-shadow:none;border-color:$logo-maroon;accent-color:$logo-maroon}
@@ -400,7 +400,7 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   .kl{border-top:0;border-radius:0 0 $radius $radius}
   .ko{color:$logo-maroon}
   .ko:hover{background:rgba(239,185,86,.24)}
-  .ko.base,.ko.cur{background:rgba(239,185,86,.38);color:$logo-maroon;font-weight:700}
+  .ko.base,.ko.cur{background:rgba(239,185,86,.38);color:$logo-maroon;font-weight:400}
   .ko.cur::after{background-color:$logo-maroon}
 
   // Аккордеон служений и бейджи на бордовом фоне
