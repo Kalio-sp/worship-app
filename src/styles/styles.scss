@@ -174,10 +174,11 @@ select:disabled{appearance:none;-webkit-appearance:none;background-image:none;op
 .svc-list-btn{
   display:inline-flex;align-items:center;gap:5px;
   padding:0;border:0;background:none;
-  color:var(--acc);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;
+  color:var(--acc);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;
   transition:opacity .18s ease,transform .18s ease;
 }
-.svc-list-btn .ico{width:15px;height:15px;vertical-align:0}
+.svc-list-txt{text-decoration:underline;text-underline-offset:3px}
+.svc-list-btn .ico{width:16px;height:16px;vertical-align:0}
 .svc-list-btn:hover{opacity:.78}
 .svc-list-btn:active{transform:scale(.96)}
 .song-list-nav{display:flex;align-items:stretch;justify-content:space-between;gap:10px;flex-wrap:wrap}
