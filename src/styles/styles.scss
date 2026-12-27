@@ -285,14 +285,14 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
 .box{border:2px solid var(--chord);border-radius:$radius;padding:10px 14px;margin:14px 0;background:var(--card);color:var(--tx,#fff)}
 .sg:not(.sm) .c{align-self:flex-start}
 .st{font-size:20px;font-weight:700;margin:0 0 8px}
-.ln{white-space:pre-wrap;line-height:1.35;margin:4px 0;font-size:18px;color:var(--tx,#fff)}
-.sg{display:inline-flex;flex-direction:column;vertical-align:bottom}
-.sg .h{white-space:pre}
-.sg.sm{position:relative;display:inline}
-.sg.sm .c{position:absolute;left:0;bottom:100%;margin:0}
-.ln.hc{padding-top:1.35em}
+.ln{white-space:pre-wrap;line-height:1.5;margin:8px 0;font-size:18px;color:var(--tx,#fff)}
+.nw{white-space:nowrap}
+.sg{display:inline-flex;flex-direction:column;vertical-align:bottom;padding-top:.35em}
+.sg .h{white-space:pre;line-height:1.5}
+.sg.sm{position:relative;display:inline-block;vertical-align:baseline;line-height:1.5;padding-top:1.53em}
+.sg.sm .c{position:absolute;left:0;top:.35em;margin:0}
 .ic{color:var(--chord);font-weight:700}
-.c{color:var(--chord);font-weight:700;font-size:.9em;line-height:1.2;margin-right:.3em;white-space:pre}
+.c{color:var(--chord);font-weight:700;font-size:.9em;line-height:1.2;margin-right:.3em;margin-bottom:.1em;white-space:pre}
 .err{color:$red-alt;font-size:14px;min-height:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:$radius;padding:10px 12px;margin:8px 0}
 .es{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}

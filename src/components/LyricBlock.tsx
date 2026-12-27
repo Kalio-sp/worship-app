@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { parseLyricText } from '../domain/chords';
+import { type LyricSegment, parseLyricText } from '../domain/chords';
 
 interface LyricBlockProps {
   text: string;
@@ -7,6 +7,51 @@ interface LyricBlockProps {
   preferFlat: boolean | null;
   instrumental: boolean;
   hideChords?: boolean;
+}
+
+type RenderItem =
+  | { kind: 'text'; text: string }
+  | { kind: 'chord'; chord: string; word: string }
+  | { kind: 'midGroup'; prefix: string; chords: Array<{ chord: string; word: string }> };
+
+function groupLineSegments(segments: LyricSegment[]): RenderItem[] {
+  const items: RenderItem[] = [];
+  for (const seg of segments) {
+    if (seg.kind === 'chord' && seg.mid) {
+      const prev = items[items.length - 1];
+      if (prev && prev.kind === 'midGroup') {
+        prev.chords.push({ chord: seg.chord, word: seg.word });
+      } else if (prev && prev.kind === 'text') {
+        const m = prev.text.match(/^([\s\S]*?)(\S+)$/);
+        if (m) {
+          if (m[1]) prev.text = m[1];
+          else items.pop();
+          items.push({
+            kind: 'midGroup',
+            prefix: m[2],
+            chords: [{ chord: seg.chord, word: seg.word }],
+          });
+        } else {
+          items.push({
+            kind: 'midGroup',
+            prefix: '',
+            chords: [{ chord: seg.chord, word: seg.word }],
+          });
+        }
+      } else {
+        items.push({
+          kind: 'midGroup',
+          prefix: '',
+          chords: [{ chord: seg.chord, word: seg.word }],
+        });
+      }
+    } else if (seg.kind === 'chord') {
+      items.push({ kind: 'chord', chord: seg.chord, word: seg.word });
+    } else {
+      items.push({ kind: 'text', text: seg.text });
+    }
+  }
+  return items;
 }
 
 export function LyricBlock({
@@ -65,22 +110,29 @@ export function LyricBlock({
           );
         }
 
+        const items = groupLineSegments(line.segments || []);
+
         return (
-          <div key={lineIdx} className={`ln${line.hasMidOnly ? ' hc' : ''}`}>
-            {(line.segments || []).map((seg, i) => {
-              if (seg.kind === 'text') return <span key={i}>{seg.text}</span>;
-              if (seg.mid) {
+          <div key={lineIdx} className="ln">
+            {items.map((item, i) => {
+              if (item.kind === 'text') return <span key={i}>{item.text}</span>;
+              if (item.kind === 'midGroup') {
                 return (
-                  <span key={i} className="sg sm">
-                    <span className="c">{seg.chord}</span>
-                    {seg.word}
+                  <span key={i} className="nw">
+                    {item.prefix}
+                    {item.chords.map((c, j) => (
+                      <span key={j} className="sg sm">
+                        <span className="c">{c.chord}</span>
+                        {c.word || '\u200B'}
+                      </span>
+                    ))}
                   </span>
                 );
               }
               return (
                 <span key={i} className="sg">
-                  <span className="c">{seg.chord}</span>
-                  <span className="h">{seg.word || '\u00A0'}</span>
+                  <span className="c">{item.chord}</span>
+                  <span className="h">{item.word || '\u00A0'}</span>
                 </span>
               );
             })}
