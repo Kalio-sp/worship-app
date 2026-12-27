@@ -1,8 +1,8 @@
 import { apiClient } from '../api/client';
 import type { Song } from '../types/models';
 import {
-  isChordsSection,
   isFileSection,
+  isHiddenInLyricsMode,
   isInstrumentalSection,
   isLinkSection,
   transposeChord,
@@ -69,13 +69,7 @@ function renderSongCanvas(
 
   const filteredSections = (song.sections || []).filter((z) => {
     if (isLinkSection(z.t) || isFileSection(z.t)) return false;
-    if (lyricsOnly) {
-      if (isChordsSection(z.t)) return false;
-      if (isInstrumentalSection(z.t)) {
-        const plain = (z.x || '').replace(/\[[^\]]+\]/g, '').replace(/[|:\s]+/g, '');
-        return plain.length > 0;
-      }
-    }
+    if (lyricsOnly && isHiddenInLyricsMode(z.t)) return false;
     return true;
   });
 

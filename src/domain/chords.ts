@@ -51,7 +51,15 @@ export const isChordsSection = (t: string): boolean => String(t).trim().toUpperC
 export const isLinkSection = (t: string): boolean => String(t).trim().toUpperCase() === 'ССЫЛКА';
 export const isFileSection = (t: string): boolean => String(t).trim().toUpperCase() === 'ФАЙЛ';
 export const isInstrumentalSection = (t: string): boolean =>
-  ['ВСТУПЛЕНИЕ', 'ПРОИГРЫШ', 'АККОРДЫ'].includes(String(t).trim().toUpperCase());
+  ['ВСТУПЛЕНИЕ', 'ПРОИГРЫШ', 'ПРОИГРЫШЬ', 'АККОРДЫ'].includes(String(t).trim().toUpperCase());
+export const isHiddenInLyricsMode = (t: string): boolean => {
+  const u = String(t).trim().toUpperCase();
+  return (
+    u.startsWith('ВСТУПЛЕНИЕ') ||
+    u.startsWith('ПРОИГРЫШ') ||
+    u.startsWith('АККОРДЫ')
+  );
+};
 
 export function normalizeSearch(s: string | undefined): string {
   return String(s || '')

@@ -9,6 +9,7 @@ import {
   getKeyShift,
   isChordsSection,
   isFileSection,
+  isHiddenInLyricsMode,
   isInstrumentalSection,
   isLinkSection,
   normalizeLinkUrl,
@@ -82,14 +83,7 @@ export function SongViewPage() {
 
   const visibleSections = (song.sections || []).filter((sec) => {
     if (viewMode === 'chords') return isChordsSection(sec.t);
-    if (viewMode === 'lyrics') {
-      if (isChordsSection(sec.t)) return false;
-      if (isInstrumentalSection(sec.t)) {
-        const plain = (sec.x || '').replace(/\[[^\]]+\]/g, '').replace(/[|:\s]+/g, '');
-        return plain.length > 0;
-      }
-      return true;
-    }
+    if (viewMode === 'lyrics') return !isHiddenInLyricsMode(sec.t);
     return true;
   });
 
