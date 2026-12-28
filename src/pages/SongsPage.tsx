@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { formatSongKey, normalizeSearch, searchSongs } from '../domain/chords';
@@ -19,6 +19,39 @@ export function SongsPage() {
   const lastSongId = (location.state as { highlightId?: string } | null)?.highlightId;
 
   const [zipProgress, setZipProgress] = useState<string | null>(null);
+  const [searchFocused, setSearchFocused] = useState(false);
+  const scrollTimerRef = useRef<number | null>(null);
+  const blurTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+      if (blurTimerRef.current !== null) window.clearTimeout(blurTimerRef.current);
+    };
+  }, []);
+
+  const scrollSearchToTop = (el: HTMLInputElement) => {
+    if (!window.matchMedia('(max-width: 640px)').matches) return;
+    if (blurTimerRef.current !== null) {
+      window.clearTimeout(blurTimerRef.current);
+      blurTimerRef.current = null;
+    }
+    setSearchFocused(true);
+    const doScroll = () => {
+      const sat =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+      const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - sat - 10);
+      window.scrollTo({ top, behavior: 'smooth' });
+    };
+    window.requestAnimationFrame(doScroll);
+    if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(doScroll, 280);
+  };
+
+  const handleSearchBlur = () => {
+    if (blurTimerRef.current !== null) window.clearTimeout(blurTimerRef.current);
+    blurTimerRef.current = window.setTimeout(() => setSearchFocused(false), 300);
+  };
 
   const hasSearch = normalizeSearch(searchQuery).length > 0;
   const results = useMemo(() => searchSongs(songs, searchQuery), [songs, searchQuery]);
@@ -117,9 +150,12 @@ export function SongsPage() {
         autoComplete="off"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
+        onFocus={(e) => scrollSearchToTop(e.currentTarget)}
+        onClick={(e) => scrollSearchToTop(e.currentTarget)}
+        onBlur={handleSearchBlur}
       />
 
-      <div id="res">
+      <div id="res" className={searchFocused ? 'search-focus' : undefined}>
         {!songs.length ? (
           <p className="m">Песен пока нет.</p>
         ) : hasSearch ? (
