@@ -141,7 +141,6 @@ header nav.nav-host button[data-v="songs"]{flex:1 1 calc(100% - 54px);order:1}
 header nav.nav-host button.gear{flex:0 0 46px;order:2}
 header nav.nav-host button[data-v="svc"]{flex:1 1 100%;order:3}
 #res .l>span{font-size:13px;line-height:1.35}
-#res.search-focus{min-height:60dvh}
 .key-label{display:none}
 .kd:not(.cf):not(.vm-dd){margin-left:auto}
 .kd:not(.cf) button.kb{min-width:64px;gap:6px;padding:7px 9px 9px}
@@ -157,6 +156,14 @@ label{font-size:13px;color:var(--mut)}
 .l{padding:11px 8px;border-radius:6px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .l small,.m{color:var(--mut);font-size:13px}
 .song-meta{width:70px;flex:0 0 70px;text-align:right;white-space:nowrap}
+.search-wrap{margin-top:20px}
+.search-wrap #q{margin:0 0 12px}
+#res{overflow-anchor:none}
+@media (max-width:640px){
+  .search-wrap{position:sticky;top:var(--sat,0px);z-index:20;background:var(--bg);margin:12px -16px 0;padding:8px 16px 4px}
+  .search-wrap #q{margin:0 0 8px}
+  #res.search-active{min-height:100vh}
+}
 .fd{display:flex;gap:8px;align-items:center;margin:10px 0}
 .fb{min-width:96px;text-align:left;font-weight:700;color:var(--chord);border:1px solid var(--chord);border-radius:$radius}
 .ut{width:100%;border-collapse:collapse;font-size:14px}

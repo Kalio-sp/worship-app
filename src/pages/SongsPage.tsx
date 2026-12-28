@@ -37,15 +37,18 @@ export function SongsPage() {
       blurTimerRef.current = null;
     }
     setSearchFocused(true);
+    const wrap = el.closest('.search-wrap') || el;
     const doScroll = () => {
       const sat =
         parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
-      const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - sat - 10);
+      const rect = wrap.getBoundingClientRect();
+      if (Math.abs(rect.top - sat) <= 6) return;
+      const top = Math.max(0, window.scrollY + rect.top - sat);
       window.scrollTo({ top, behavior: 'smooth' });
     };
     window.requestAnimationFrame(doScroll);
     if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
-    scrollTimerRef.current = window.setTimeout(doScroll, 280);
+    scrollTimerRef.current = window.setTimeout(doScroll, 300);
   };
 
   const handleSearchBlur = () => {
@@ -142,20 +145,20 @@ export function SongsPage() {
         </span>
       </div>
 
-      <input
-        id="q"
-        type="search"
-        style={{ marginTop: 20 }}
-        placeholder="Поиск по названию и тексту"
-        autoComplete="off"
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        onFocus={(e) => scrollSearchToTop(e.currentTarget)}
-        onClick={(e) => scrollSearchToTop(e.currentTarget)}
-        onBlur={handleSearchBlur}
-      />
+      <div className="search-wrap">
+        <input
+          id="q"
+          type="search"
+          placeholder="Поиск по названию и тексту"
+          autoComplete="off"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          onFocus={(e) => scrollSearchToTop(e.currentTarget)}
+          onBlur={handleSearchBlur}
+        />
+      </div>
 
-      <div id="res" className={searchFocused ? 'search-focus' : undefined}>
+      <div id="res" className={searchFocused || hasSearch ? 'search-active' : undefined}>
         {!songs.length ? (
           <p className="m">Песен пока нет.</p>
         ) : hasSearch ? (
