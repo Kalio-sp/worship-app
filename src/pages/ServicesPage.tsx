@@ -4,7 +4,7 @@ import { Dropdown } from '../components/Dropdown';
 import { Modal } from '../components/Modal';
 import { PartBadge } from '../components/PartBadge';
 import { useApp } from '../context/AppContext';
-import { formatDateRu, isServiceEnded } from '../domain/chords';
+import { formatDateRu, formatSongKey, isServiceEnded, stripKeyMode } from '../domain/chords';
 import { randomId } from '../domain/files';
 import {
   canManageServices,
@@ -73,7 +73,7 @@ interface ServiceFormModalProps {
 }
 
 function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps) {
-  const { me, members, lists, writeDoc } = useApp();
+  const { me, members, lists, songs: allSongs, writeDoc } = useApp();
   const extraRoleNames = useMemo(() => customRoles(lists), [lists]);
 
   const initialHostId = existing
@@ -336,7 +336,10 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
           <label>Песни</label>
           <div style={{ margin: '4px 0 12px' }}>
             {songs.length ? (
-              songs.map((z, i) => (
+              songs.map((z, i) => {
+                const fullSong = allSongs.find((x) => x.id === z.id);
+                const displayKey = formatSongKey(z.key, fullSong?.mode);
+                return (
                 <div
                   key={`${z.id}-${i}`}
                   className="card row"
@@ -346,7 +349,7 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
                   <span style={{ fontSize: 14 }}>
                     <span className="nn">{i + 1}. </span>
                     {z.title}
-                    {z.key ? ` — ${z.key}` : ''}
+                    {displayKey ? ` — ${displayKey}` : ''}
                   </span>
                   <button
                     type="button"
@@ -360,7 +363,8 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
                     <i className="ico ico-x" />
                   </button>
                 </div>
-              ))
+                );
+              })
             ) : (
               <span className="m">Песен нет</span>
             )}
@@ -418,7 +422,7 @@ function ServiceFormModal({ existing, onClose, onSaved }: ServiceFormModalProps)
 }
 
 export function ServicesPage() {
-  const { me, members, services, writeDoc } = useApp();
+  const { me, members, services, songs: allSongs, writeDoc } = useApp();
   const [modalState, setModalState] = useState<ServiceModalState>(null);
   const [hostFilter, setHostFilter] = useState('');
 
@@ -584,20 +588,25 @@ export function ServicesPage() {
           <DetailBox label="Песни">
             {activeService.songs && activeService.songs.length ? (
               <ol className="svc-songs">
-                {activeService.songs.map((z, i) => (
-                  <li key={`${z.id}-${i}`}>
-                    <span>{i + 1}. </span>
-                    <Link
-                      to={`/songs/${z.id}`}
-                      state={z.key ? { initialKey: z.key } : undefined}
-                      className="svc-song-link"
-                      onClick={() => setModalState(null)}
-                    >
-                      {z.title}
-                    </Link>
-                    {z.key ? ` — ${z.key}` : ''}
-                  </li>
-                ))}
+                {activeService.songs.map((z, i) => {
+                  const fullSong = allSongs.find((x) => x.id === z.id);
+                  const baseKey = stripKeyMode(z.key);
+                  const displayKey = formatSongKey(baseKey, fullSong?.mode);
+                  return (
+                    <li key={`${z.id}-${i}`}>
+                      <span>{i + 1}. </span>
+                      <Link
+                        to={`/songs/${z.id}`}
+                        state={baseKey ? { initialKey: baseKey } : undefined}
+                        className="svc-song-link"
+                        onClick={() => setModalState(null)}
+                      >
+                        {z.title}
+                      </Link>
+                      {displayKey ? ` — ${displayKey}` : ''}
+                    </li>
+                  );
+                })}
               </ol>
             ) : (
               '—'

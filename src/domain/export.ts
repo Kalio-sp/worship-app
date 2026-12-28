@@ -1,10 +1,12 @@
 import { apiClient } from '../api/client';
 import type { Song } from '../types/models';
 import {
+  formatSongKey,
   isFileSection,
   isHiddenInLyricsMode,
   isInstrumentalSection,
   isLinkSection,
+  stripKeyMode,
   transposeChord,
 } from './chords';
 import { safeFilename, saveFile } from './files';
@@ -26,8 +28,9 @@ function renderSongCanvas(
   selectedKey?: string,
   lyricsOnly = false,
 ): HTMLCanvasElement {
-  const sk = selectedKey || '';
+  const sk = stripKeyMode(selectedKey);
   const targetKey = sk || song.key || '';
+  const displayKey = formatSongKey(targetKey, song.mode);
   const preferFlat = sk ? sk.includes('b') || sk === 'F' : null;
   const W = 1240;
   const H = 1754;
@@ -52,7 +55,7 @@ function renderSongCanvas(
   g.font = `28px ${FF}`;
   const metaLine = lyricsOnly
     ? `BPM: ${song.bpm || '—'}`
-    : `Тональность: ${targetKey || '—'}     BPM: ${song.bpm || '—'}`;
+    : `Тональность: ${displayKey || '—'}     BPM: ${song.bpm || '—'}`;
   g.fillText(metaLine, M, M + 96);
 
   g.strokeStyle = '#999';

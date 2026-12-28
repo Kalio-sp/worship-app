@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
-import { formatDateRu, isServiceEnded } from '../domain/chords';
+import { formatDateRu, formatSongKey, isServiceEnded, stripKeyMode } from '../domain/chords';
 import { isServiceVisible, ownsService } from '../domain/roles';
 import { Modal } from './Modal';
 
@@ -34,7 +34,7 @@ export function PickSongModal() {
 
     const nextSongs = [
       ...(svc.songs || []),
-      { id: song.id, title: song.title, key: pickSong.key || song.key || '' },
+      { id: song.id, title: song.title, key: stripKeyMode(pickSong.key || song.key) },
     ];
     await writeDoc('update', 'services', svc.id, {
       songs: nextSongs,
@@ -48,7 +48,7 @@ export function PickSongModal() {
       <h2 style={{ fontSize: 18 }}>Добавить в список</h2>
       <div className="m" style={{ marginBottom: 8 }}>
         {song.title}
-        {pickSong.key ? ` — ${pickSong.key}` : ''}
+        {pickSong.key ? ` — ${formatSongKey(pickSong.key, song.mode)}` : ''}
       </div>
       {available.length ? (
         available.map((s) => (

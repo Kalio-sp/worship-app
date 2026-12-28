@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PartBadge } from '../components/PartBadge';
 import { useApp } from '../context/AppContext';
-import { formatDateRu, getUpcomingServices, isServiceNew } from '../domain/chords';
+import { formatDateRu, formatSongKey, getUpcomingServices, isServiceNew, stripKeyMode } from '../domain/chords';
 import type { UserRef } from '../types/models';
 
 function FieldBox({
@@ -44,7 +44,7 @@ function PeopleLines({ list }: { list: UserRef[] | undefined }) {
 }
 
 export function HomePage() {
-  const { me, services, markServiceSeen } = useApp();
+  const { me, services, songs, markServiceSeen } = useApp();
   const location = useLocation();
   const requestedOpenId = (location.state as { openServiceId?: string } | null)?.openServiceId;
   const [openId, setOpenId] = useState<string | null | undefined>(() => requestedOpenId);
@@ -136,22 +136,27 @@ export function HomePage() {
                       >
                         {s.songs && s.songs.length ? (
                           <ol className="svc-songs">
-                            {s.songs.map((z, i) => (
-                              <li key={`${z.id}-${i}`}>
-                                <span>{i + 1}. </span>
-                                <Link
-                                  to={`/songs/${z.id}`}
-                                  state={{
-                                    ...(z.key ? { initialKey: z.key } : {}),
-                                    fromHomeServiceId: s.id,
-                                  }}
-                                  className="svc-song-link"
-                                >
-                                  {z.title}
-                                </Link>
-                                {z.key ? ` — ${z.key}` : ''}
-                              </li>
-                            ))}
+                            {s.songs.map((z, i) => {
+                              const fullSong = songs.find((x) => x.id === z.id);
+                              const baseKey = stripKeyMode(z.key);
+                              const displayKey = formatSongKey(baseKey, fullSong?.mode);
+                              return (
+                                <li key={`${z.id}-${i}`}>
+                                  <span>{i + 1}. </span>
+                                  <Link
+                                    to={`/songs/${z.id}`}
+                                    state={{
+                                      ...(baseKey ? { initialKey: baseKey } : {}),
+                                      fromHomeServiceId: s.id,
+                                    }}
+                                    className="svc-song-link"
+                                  >
+                                    {z.title}
+                                  </Link>
+                                  {displayKey ? ` — ${displayKey}` : ''}
+                                </li>
+                              );
+                            })}
                           </ol>
                         ) : (
                           '—'

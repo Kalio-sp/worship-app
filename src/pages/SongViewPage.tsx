@@ -6,6 +6,7 @@ import { Modal } from '../components/Modal';
 import { useApp } from '../context/AppContext';
 import {
   KEYS,
+  formatSongKey,
   getKeyShift,
   isChordsSection,
   isFileSection,
@@ -13,6 +14,7 @@ import {
   isInstrumentalSection,
   isLinkSection,
   normalizeLinkUrl,
+  stripKeyMode,
 } from '../domain/chords';
 import { downloadSongPdf } from '../domain/export';
 import { canEditSongs, hasRole, isManager } from '../domain/roles';
@@ -39,7 +41,7 @@ export function SongViewPage() {
     fromServiceSongIdx?: number;
     initialViewMode?: SongViewMode;
   } | null;
-  const initialKey = navState?.initialKey || '';
+  const initialKey = stripKeyMode(navState?.initialKey);
   const fromHomeServiceId = navState?.fromHomeServiceId || '';
   const fromServiceListId = navState?.fromServiceListId || '';
   const fromServiceSongIdx = navState?.fromServiceSongIdx;
@@ -267,11 +269,11 @@ export function SongViewPage() {
         {song.key && viewMode !== 'lyrics' && <span className="m key-label">Тональность</span>}
         {song.key && viewMode !== 'lyrics' && (
           <Dropdown
-            label={targetKey}
+            label={formatSongKey(targetKey, song.mode)}
             value={targetKey}
             options={KEYS.map((k) => ({
               value: k,
-              label: k,
+              label: formatSongKey(k, song.mode),
               isBase: k === song.key,
             }))}
             optionAction="kset"

@@ -1,4 +1,4 @@
-import type { Lists, Member, Service, Song } from '../types/models';
+import type { Lists, Member, Service, Song, SongMode } from '../types/models';
 import { isServiceVisible } from './roles';
 
 export const KEYS = [
@@ -33,9 +33,22 @@ export function transposeChord(chord: string, semitones: number, preferFlat: boo
   return noteName(KEY_INDEX[match[1]]) + match[2] + bass;
 }
 
+export function stripKeyMode(key: string | undefined): string {
+  if (!key) return '';
+  return key.endsWith('m') ? key.slice(0, -1) : key;
+}
+
+export function formatSongKey(key: string | undefined, mode?: SongMode): string {
+  const base = stripKeyMode(key);
+  if (!base) return '';
+  return mode === 'minor' ? `${base}m` : base;
+}
+
 export function getKeyShift(fromKey: string | undefined, toKey: string): number {
-  if (!fromKey || KEY_INDEX[fromKey] === undefined || KEY_INDEX[toKey] === undefined) return 0;
-  return (KEY_INDEX[toKey] - KEY_INDEX[fromKey] + 12) % 12;
+  const from = stripKeyMode(fromKey);
+  const to = stripKeyMode(toKey);
+  if (!from || KEY_INDEX[from] === undefined || KEY_INDEX[to] === undefined) return 0;
+  return (KEY_INDEX[to] - KEY_INDEX[from] + 12) % 12;
 }
 
 export function getStructList(lists: Lists): string[] {

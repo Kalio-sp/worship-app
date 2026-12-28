@@ -1,6 +1,6 @@
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { formatDateRu } from '../domain/chords';
+import { formatDateRu, formatSongKey, stripKeyMode } from '../domain/chords';
 import { isServiceVisible } from '../domain/roles';
 
 export function ServiceSongsPage() {
@@ -41,7 +41,8 @@ export function ServiceSongsPage() {
         ) : (
           <div className="fl">
             {serviceSongs.map(({ item, fullSong }, idx) => {
-              const displayKey = item.key || fullSong.key || '';
+              const baseKey = stripKeyMode(item.key || fullSong.key);
+              const displayKey = formatSongKey(baseKey, fullSong.mode);
               const displayBpm = fullSong.bpm || '';
               return (
                 <div
@@ -52,7 +53,7 @@ export function ServiceSongsPage() {
                   onClick={() =>
                     navigate(`/songs/${item.id}`, {
                       state: {
-                        ...(displayKey ? { initialKey: displayKey } : {}),
+                        ...(baseKey ? { initialKey: baseKey } : {}),
                         fromServiceListId: service.id,
                         fromServiceSongIdx: idx,
                       },

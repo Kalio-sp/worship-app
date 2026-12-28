@@ -71,12 +71,15 @@ export interface SongSection {
   f?: SongFile | null;
 }
 
+export type SongMode = 'major' | 'minor';
+
 export interface Song {
   id: string;
   title: string;
   alt?: string;
   en?: string;
   key?: string;
+  mode?: SongMode;
   bpm?: string;
   sections: SongSection[];
   addedBy?: UserRef;

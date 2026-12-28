@@ -11,7 +11,7 @@ import {
 } from '../domain/chords';
 import { randomId } from '../domain/files';
 import { canEditSongs } from '../domain/roles';
-import type { SongSection } from '../types/models';
+import type { SongMode, SongSection } from '../types/models';
 
 interface DraftSection extends SongSection {
   _key: string;
@@ -29,6 +29,9 @@ export function SongEditPage() {
   const [alt, setAlt] = useState(() => existing?.alt || '');
   const [en, setEn] = useState(() => existing?.en || '');
   const [songKey, setSongKey] = useState(() => existing?.key || '');
+  const [songMode, setSongMode] = useState<SongMode>(() =>
+    existing?.mode === 'minor' ? 'minor' : 'major',
+  );
   const [bpm, setBpm] = useState(() => existing?.bpm || '');
   const [sections, setSections] = useState<DraftSection[]>(() =>
     existing?.sections?.length
@@ -160,6 +163,7 @@ export function SongEditPage() {
         alt,
         en,
         key: songKey,
+        mode: songMode,
         bpm,
         sections: cleanSections,
         ...(existing ? { editedBy: who } : { addedBy: who }),
@@ -218,8 +222,8 @@ export function SongEditPage() {
       <label>Английское название</label>
       <input data-f="en" value={en} onChange={(e) => setEn(e.target.value)} />
 
-      <div className="row">
-        <div style={{ flex: 1 }}>
+      <div className="row" style={{ flexWrap: 'nowrap' }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <label>Тональность</label>
           <select
             data-f="key"
@@ -234,7 +238,18 @@ export function SongEditPage() {
             ))}
           </select>
         </div>
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <label>Лад</label>
+          <select
+            data-f="mode"
+            value={songMode}
+            onChange={(e) => setSongMode(e.target.value as SongMode)}
+          >
+            <option value="major">Major</option>
+            <option value="minor">Minor</option>
+          </select>
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <label>BPM</label>
           <input
             data-f="bpm"

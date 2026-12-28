@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { normalizeSearch, searchSongs } from '../domain/chords';
+import { formatSongKey, normalizeSearch, searchSongs } from '../domain/chords';
 import { downloadAllSongsZip } from '../domain/export';
 import { canEditSongs, isManager } from '../domain/roles';
 
@@ -70,7 +70,7 @@ export function SongsPage() {
         )}
       </span>
       <small className="song-meta">
-        {s.key || ''}
+        {formatSongKey(s.key, s.mode)}
         {s.bpm ? ` · ${s.bpm}` : ''}
       </small>
     </div>

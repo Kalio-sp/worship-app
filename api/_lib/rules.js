@@ -8,6 +8,7 @@ const { hashPassword, encrypt, decrypt } = require('./auth');
 
 const PR = ['admin', 'leader', 'host', 'singer', 'musician'];
 const KEYS = ['Ab', 'A', 'A#', 'Bb', 'H', 'C', 'C#', 'Db', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'G#'];
+const MODES = ['major', 'minor'];
 const ACCENTS = ['orange', 'red', 'green', 'blue', 'yellow', 'teal', 'black', 'white', 'brown'];
 const THEMES = ['default', 'auto', 'light', 'dark'];
 const ID_RE = /^[0-9a-f-]{36}$/;
@@ -180,6 +181,8 @@ function cleanSong(d) {
   const title = str(d.title, 200, 'title', true);
   const key = d.key ? str(d.key, 4, 'key') : '';
   if (key && !KEYS.includes(key)) throw invalid('key');
+  const mode = d.mode ? str(d.mode, 10, 'mode').toLowerCase() : 'major';
+  if (!MODES.includes(mode)) throw invalid('mode');
   const bpm = d.bpm ? str(String(d.bpm), 4, 'bpm') : '';
   if (bpm && !/^\d+$/.test(bpm)) throw invalid('bpm');
   if (!Array.isArray(d.sections) || d.sections.length > 80) throw invalid('sections');
@@ -193,7 +196,7 @@ function cleanSong(d) {
     }
     return o;
   });
-  const doc = { title, alt: str(d.alt, 200, 'alt'), en: str(d.en, 200, 'en'), key, bpm, sections };
+  const doc = { title, alt: str(d.alt, 200, 'alt'), en: str(d.en, 200, 'en'), key, mode, bpm, sections };
   if (JSON.stringify(doc).length > 400000) throw new HttpError(413, 'too_large');
   return doc;
 }
