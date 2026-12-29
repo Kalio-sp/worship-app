@@ -157,15 +157,25 @@ label{font-size:13px;color:var(--mut)}
 .l small,.m{color:var(--mut);font-size:13px}
 .song-meta{width:70px;flex:0 0 70px;text-align:right;white-space:nowrap}
 .search-wrap{margin-top:20px}
-.search-wrap #q{margin:0 0 12px}
+.search-box{position:relative;margin:0 0 12px}
+.search-box #q{margin:0;padding-right:40px}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+button.search-clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border:0;background:none;padding:6px 8px;line-height:0;color:var(--mut);
+}
+button.search-clear .ico{width:16px;height:16px;vertical-align:0}
+button.search-clear:not(:disabled):hover,
+button.search-clear:not(:disabled):active{transform:translateY(-50%);filter:none;background:none;color:var(--acc)}
 #res{overflow-anchor:none}
 @media (max-width:640px){
   .search-wrap{position:sticky;top:var(--sat,0px);z-index:20;background:var(--bg);margin:12px -16px 0;padding:8px 16px 4px}
-  .search-wrap #q{margin:0 0 8px}
+  .search-box{margin:0 0 8px}
   #res.search-active{min-height:100vh}
 }
 .fd{display:flex;gap:8px;align-items:center;margin:10px 0}
 .fb{min-width:96px;text-align:left;font-weight:700;color:var(--chord);border:1px solid var(--chord);border-radius:$radius}
+.fb-l{font-size:calc(1em + 2px);line-height:1}
 .ut{width:100%;border-collapse:collapse;font-size:14px}
 .ut th,.ut td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .ut th{color:var(--mut);font-weight:600}
@@ -401,7 +411,7 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   $logo-border-inner:rgba(250,244,232,.35);
 
   // Все кнопки — цветом креста (#efb956) с бордовым текстом и рамкой в стиле лого
-  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw),
+  button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw),
   .lnkb,
   label>span.upload-btn{
     background-color:$logo-gold!important;
@@ -413,8 +423,8 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
     transition:background-color .24s ease,border-color .24s ease,transform .18s ease,box-shadow .24s ease;
   }
 
-  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):hover,
-  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
+  button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):hover,
+  button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
   .lnkb:hover,
   .lnkb:active,
   label:hover>span.upload-btn{
@@ -425,7 +435,7 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   }
 
   // Активный пункт навигации / выбранная опция
-  button.on:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw){
+  button.on:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw){
     background-color:$logo-cream!important;
     color:$logo-maroon!important;
     border-color:$logo-gold!important;
@@ -435,8 +445,8 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
   // Обводка логотипа в цвет разделителя под шапкой
   .logo-img{border:1.5px solid rgba(239,185,86,.55)}
 
-  button.eye{color:$logo-maroon}
-  button.eye:not(:disabled):hover{color:#5a1720}
+  button.eye,button.search-clear{color:$logo-maroon}
+  button.eye:not(:disabled):hover,button.search-clear:not(:disabled):hover{color:#5a1720}
   button.grip{color:$logo-gold}
   button.sa{color:$logo-gold}
   button.sa.on{color:$logo-cream}
@@ -508,7 +518,7 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
 //  и плавная анимация смены фоновой заливки на прозрачность 0.8 при hover/click
 // ==========================================================================
 :root[data-theme="light"]{
-  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw),
+  button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw),
   .lnkb,
   label>span.upload-btn{
     background-color:var(--acc)!important;
@@ -517,8 +527,8 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
     transition:background-color .25s ease,border-color .25s ease,opacity .25s ease,transform .18s ease,box-shadow .25s ease;
   }
 
-  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):hover,
-  button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
+  button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):hover,
+  button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
   .lnkb:hover,
   .lnkb:active,
   label:hover>span.upload-btn,
@@ -529,14 +539,14 @@ button.sw:not(.p):not(.d):not(.td):not(:disabled):hover{background:color-mix(in 
     filter:none;
   }
 
-  button.on:not(.eye):not(.grip):not(.sa):not(.sw){
+  button.on:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.sw){
     box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);
     font-weight:600;
   }
 
   @supports not (background:color-mix(in srgb,red 80%,transparent)){
-    button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):hover,
-    button:not(.eye):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
+    button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):hover,
+    button:not(.eye):not(.search-clear):not(.grip):not(.sa):not(.pbadge):not(.flagb):not(.sw):not(:disabled):active,
     .lnkb:hover,
     .lnkb:active,
     label:hover>span.upload-btn{

@@ -20,6 +20,7 @@ export function SongsPage() {
 
   const [zipProgress, setZipProgress] = useState<string | null>(null);
   const [searchFocused, setSearchFocused] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const scrollTimerRef = useRef<number | null>(null);
   const blurTimerRef = useRef<number | null>(null);
 
@@ -146,16 +147,34 @@ export function SongsPage() {
       </div>
 
       <div className="search-wrap">
-        <input
-          id="q"
-          type="search"
-          placeholder="Поиск по названию и тексту"
-          autoComplete="off"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          onFocus={(e) => scrollSearchToTop(e.currentTarget)}
-          onBlur={handleSearchBlur}
-        />
+        <div className="search-box">
+          <input
+            ref={searchInputRef}
+            id="q"
+            type="search"
+            placeholder="Поиск по названию и тексту"
+            autoComplete="off"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={(e) => scrollSearchToTop(e.currentTarget)}
+            onBlur={handleSearchBlur}
+          />
+          {searchQuery.length > 0 && (
+            <button
+              type="button"
+              className="search-clear"
+              aria-label="Очистить поиск"
+              title="Очистить поиск"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                setSearchQuery('');
+                searchInputRef.current?.focus();
+              }}
+            >
+              <i className="ico ico-x" />
+            </button>
+          )}
+        </div>
       </div>
 
       <div id="res" className={searchFocused || hasSearch ? 'search-active' : undefined}>
@@ -181,7 +200,7 @@ export function SongsPage() {
                     data-v={letter}
                     onClick={toggle}
                   >
-                    {letter} - {items.length}
+                    <span className="fb-l">{letter}</span> - {items.length}
                   </button>
                   <button
                     type="button"
