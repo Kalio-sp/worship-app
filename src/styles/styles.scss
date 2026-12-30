@@ -92,14 +92,14 @@ button.grip:not(:disabled):hover,button.grip:not(:disabled):active{transform:non
     color-scheme:dark;--bg:#{$dark-bg};--fg:#{$dark-fg};--mut:#{$dark-mut};--line:#{$dark-line};--card:#{$dark-card};--acc:#{$dark-acc};--chord:#{$dark-chord};
     header nav button{border:1px solid var(--chord);border-radius:$radius}
     header nav button.on{background:color-mix(in srgb,var(--acc) 16%,transparent);border-color:var(--acc);color:var(--acc)}
-    .fb-l{text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
+    .fb-l{text-shadow:-.75px -.75px 0 var(--line),.75px -.75px 0 var(--line),-.75px .75px 0 var(--line),.75px .75px 0 var(--line)}
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;--bg:#{$dark-bg};--fg:#{$dark-fg};--mut:#{$dark-mut};--line:#{$dark-line};--card:#{$dark-card};--acc:#{$dark-acc};--chord:#{$dark-chord};
   header nav button{border:1px solid var(--chord);border-radius:$radius}
   header nav button.on{background:color-mix(in srgb,var(--acc) 16%,transparent);border-color:var(--acc);color:var(--acc)}
-  .fb-l{text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
+  .fb-l{text-shadow:-.75px -.75px 0 var(--line),.75px -.75px 0 var(--line),-.75px .75px 0 var(--line),.75px .75px 0 var(--line)}
 }
 html{scroll-padding-top:var(--sat);background:var(--bg)}
 *{box-sizing:border-box}
