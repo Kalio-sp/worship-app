@@ -4,6 +4,7 @@ import { Dropdown } from '../components/Dropdown';
 import { LyricBlock, layoutChordsInContainer } from '../components/LyricBlock';
 import { Modal } from '../components/Modal';
 import { useApp } from '../context/AppContext';
+import { useToast } from '../context/ToastContext';
 import {
   KEYS,
   formatSongKey,
@@ -17,7 +18,7 @@ import {
   stripKeyMode,
 } from '../domain/chords';
 import { downloadSongPdf } from '../domain/export';
-import { canEditSongs, hasRole, isManager } from '../domain/roles';
+import { canEditSongs, canManageServices, isManager } from '../domain/roles';
 
 type SongViewMode = 'all' | 'chords' | 'lyrics';
 
@@ -31,7 +32,16 @@ export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const { me, songs, services, setOpenFolder, openPickSong } = useApp();
+  const {
+    me,
+    songs,
+    services,
+    setOpenFolder,
+    openPickSong,
+    serviceListDraft,
+    setServiceListDraft,
+  } = useApp();
+  const { showToast } = useToast();
 
   const song = songs.find((x) => x.id === id);
   const navState = location.state as {
@@ -168,6 +178,24 @@ export function SongViewPage() {
     }
   };
 
+  const isReplaceMode = Boolean(serviceListDraft && serviceListDraft.replaceIdx !== null);
+
+  const handleConfirmReplace = () => {
+    if (!serviceListDraft || serviceListDraft.replaceIdx === null) return;
+    const idx = serviceListDraft.replaceIdx;
+    const targetServiceId = serviceListDraft.serviceId;
+    const nextKey = stripKeyMode(targetKey || song.key);
+    setServiceListDraft((prev) => {
+      if (!prev || prev.serviceId !== targetServiceId || prev.replaceIdx === null) return prev;
+      const nextSongs = prev.songs.map((item, i) =>
+        i === idx ? { ...item, id: song.id, title: song.title, key: nextKey } : item,
+      );
+      return { ...prev, songs: nextSongs, replaceIdx: null };
+    });
+    showToast('Песня заменена в списке');
+    navigate(`/services/${targetServiceId}/songs`);
+  };
+
   return (
     <div ref={containerRef}>
       {fromServiceListId ? (
@@ -205,9 +233,9 @@ export function SongViewPage() {
               </span>
             )}
           </div>
-          {(hasRole(me, 'host') || canEditSongs(me)) && (
+          {(canManageServices(me) || canEditSongs(me)) && (
             <div className="row" style={{ marginTop: 8, justifyContent: 'flex-end' }}>
-              {hasRole(me, 'host') && (
+              {canManageServices(me) && (
                 <button
                   type="button"
                   className="tl tl2"
@@ -237,25 +265,38 @@ export function SongViewPage() {
             {fromHomeServiceId ? 'Вернуться на Главную' : 'Вернуться к списку'}
           </button>
           <span className="row">
-            {hasRole(me, 'host') && (
+            {isReplaceMode ? (
               <button
                 type="button"
-                className="tl tl2"
-                data-a="tolist"
-                data-v={song.id}
-                onClick={() => openPickSong(song.id, targetKey)}
+                className="p"
+                data-a="confirm_replace"
+                onClick={handleConfirmReplace}
               >
                 Добавить в список
               </button>
-            )}
-            {canEditSongs(me) && (
-              <button
-                type="button"
-                data-a="edit"
-                onClick={() => navigate(`/songs/${song.id}/edit`)}
-              >
-                Изменить
-              </button>
+            ) : (
+              <>
+                {canManageServices(me) && (
+                  <button
+                    type="button"
+                    className="tl tl2"
+                    data-a="tolist"
+                    data-v={song.id}
+                    onClick={() => openPickSong(song.id, targetKey)}
+                  >
+                    Добавить в список
+                  </button>
+                )}
+                {canEditSongs(me) && (
+                  <button
+                    type="button"
+                    data-a="edit"
+                    onClick={() => navigate(`/songs/${song.id}/edit`)}
+                  >
+                    Изменить
+                  </button>
+                )}
+              </>
             )}
           </span>
         </div>

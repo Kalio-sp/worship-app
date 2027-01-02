@@ -14,9 +14,12 @@ export function PickSongModal() {
   const song = songs.find((x) => x.id === pickSong.songId);
   if (!song) return null;
 
-  const myUpcoming = services.filter(
-    (s) => !isServiceEnded(s) && isServiceVisible(me, s) && ownsService(me, s, members),
-  );
+  const isHostOnly = me.role !== 'admin' && me.role !== 'leader';
+  const myUpcoming = services.filter((s) => {
+    if (isServiceEnded(s) || !isServiceVisible(me, s)) return false;
+    if (me.role === 'admin' || me.role === 'leader') return true;
+    return isHostOnly && s.by === me.id;
+  });
   const available = myUpcoming
     .filter((s) => !(s.songs || []).some((z) => z.id === pickSong.songId))
     .sort((a, b) => (b.created || 0) - (a.created || 0));
@@ -55,11 +58,17 @@ export function PickSongModal() {
           <div
             key={s.id}
             className="card row"
-            style={{ justifyContent: 'space-between' }}
+            style={{ justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }}
           >
-            <span>
-              {formatDateRu(s.date)} · {s.title}
-            </span>
+            <div style={{ minWidth: 0, flex: '1 1 0' }}>
+              <div>
+                {formatDateRu(s.date)}
+                {s.time ? ` · ${s.time}` : ''} · {s.title}
+              </div>
+              <div className="m">
+                Ведущий: {s.host ? s.host.name : '—'}
+              </div>
+            </div>
             <button
               type="button"
               data-x="svc_pick"

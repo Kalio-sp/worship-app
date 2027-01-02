@@ -214,8 +214,7 @@ function songSet(ctx, id, d, cur) {
 function ownsService(u, s, all) {
   if (isAdmin(u) || s.by === u.id || (s.host && s.host.id === u.id)) return true;
   if (u.role !== 'leader') return false;
-  const c = all[s.by];
-  return !!c && hasRole(c, 'host') && sameOrg(u, c);
+  return sameOrg(u, s);
 }
 async function people(arr, all, ref, field, restrict) {
   if (!Array.isArray(arr) || arr.length > 150) throw invalid(field);

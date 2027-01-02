@@ -19,12 +19,23 @@ import { SongViewPage } from './pages/SongViewPage';
 import { UsersPage } from './pages/UsersPage';
 
 function AppShell() {
-  const { ready, me, notice, closeNotice } = useApp();
+  const { ready, me, notice, closeNotice, serviceListDraft, setServiceListDraft } = useApp();
   const { pathname } = useLocation();
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!serviceListDraft) return;
+    const isAllowedRoute =
+      pathname === '/songs' ||
+      pathname.startsWith('/songs/') ||
+      pathname === `/services/${serviceListDraft.serviceId}/songs`;
+    if (!isAllowedRoute) {
+      setServiceListDraft(null);
+    }
+  }, [pathname, serviceListDraft, setServiceListDraft]);
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;

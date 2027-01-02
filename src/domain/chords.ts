@@ -52,9 +52,10 @@ export function getKeyShift(fromKey: string | undefined, toKey: string): number 
 }
 
 export function getStructList(lists: Lists): string[] {
-  const base =
+  const raw =
     lists.struct && lists.struct.length ? lists.struct : [...DEFAULT_SECTIONS, 'АККОРДЫ'];
-  const extra = ['ССЫЛКА', 'ФАЙЛ'].filter(
+  const base = raw.filter((y) => String(y).trim().toUpperCase() !== 'ФАЙЛ');
+  const extra = ['ССЫЛКА'].filter(
     (x) => !base.some((y) => String(y).trim().toUpperCase() === x),
   );
   return [...base, ...extra];

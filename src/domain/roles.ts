@@ -74,12 +74,11 @@ export function membersInScope(me: Member, members: Member[], role: Role): Membe
   return members.filter((m) => hasRole(m, role) && (me.role === 'admin' || sameOrg(me, m)));
 }
 
-export function ownsService(me: Member | null, s: Service, members: Member[]): boolean {
+export function ownsService(me: Member | null, s: Service, _members?: Member[]): boolean {
   if (!me) return false;
   if (me.role === 'admin' || s.by === me.id || (s.host && s.host.id === me.id)) return true;
   if (me.role !== 'leader') return false;
-  const creator = members.find((m) => m.id === s.by);
-  return Boolean(creator && hasRole(creator, 'host') && sameOrg(creator, me));
+  return sameOrg(me, s);
 }
 
 export function isServiceVisible(me: Member | null, s: Service): boolean {

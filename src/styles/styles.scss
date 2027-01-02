@@ -57,6 +57,7 @@ $icons-path:'/icons/';
 .ico-grip{-webkit-mask-image:url('#{$icons-path}grip.svg');mask-image:url('#{$icons-path}grip.svg')}
 .ico-gear{-webkit-mask-image:url('#{$icons-path}gear.svg');mask-image:url('#{$icons-path}gear.svg')}
 .ico-calendar{-webkit-mask-image:url('#{$icons-path}calendar.svg');mask-image:url('#{$icons-path}calendar.svg')}
+.ico-replace{-webkit-mask-image:url('#{$icons-path}replace.svg');mask-image:url('#{$icons-path}replace.svg')}
 
 .sa .ico{width:12px;height:12px;vertical-align:0}
 .gear .ico,.eye .ico{width:20px;height:20px;vertical-align:middle}
@@ -79,7 +80,7 @@ $icons-path:'/icons/';
 .sh .m{font-weight:400}
 button.grip{border:0;background:none;padding:6px 4px;color:var(--mut);cursor:grab;touch-action:none;line-height:0;user-select:none;-webkit-user-select:none}
 button.grip:not(:disabled):hover,button.grip:not(:disabled):active{transform:none;filter:none;background:none;color:var(--chord);cursor:grabbing}
-.es.dragging{outline:1px dashed var(--chord);outline-offset:4px;border-radius:$radius-sm;opacity:.75}
+.es.dragging,.svc-ed-row.dragging{outline:1px dashed var(--chord);outline-offset:4px;border-radius:$radius-sm;opacity:.75}
 
 :root{box-sizing:border-box;
 --sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
@@ -209,6 +210,28 @@ select:disabled{appearance:none;-webkit-appearance:none;background-image:none;op
 .song-list-nav button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .song-list-nav .ico{width:16px;height:16px;vertical-align:0}
 .song-step-nav{display:inline-flex;align-items:stretch;gap:4px;margin-left:auto}
+.svc-ed-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 6px;border-bottom:1px solid var(--line);
+}
+.svc-ed-main{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto}
+.svc-ed-title{min-width:0;word-break:break-word}
+.svc-ed-actions{display:flex;align-items:center;gap:6px;flex:none}
+.kd.svc-key-dd{order:0;margin-left:0}
+.kd.svc-key-dd button.kb{min-width:68px;gap:6px;padding:6px 8px 7px}
+.kd.svc-key-dd .kl{min-width:96px;left:auto;right:0}
+.kd.svc-key-dd .ko{padding:6px 10px;gap:8px}
+.svc-ed-replace,.svc-ed-del{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  white-space:nowrap;padding:6px 10px 7px;
+}
+.svc-ed-replace{border-color:var(--acc);color:var(--acc)}
+.svc-ed-replace .ico,.svc-ed-del .ico{width:16px;height:16px;vertical-align:0}
+.replace-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;padding:10px 12px;border:1.5px solid var(--acc);
+  border-radius:$radius;background:color-mix(in srgb,var(--acc) 10%,var(--bg));
+}
 @media (max-width:640px){
   .song-list-nav{gap:8px;flex-wrap:nowrap}
   .song-list-nav>button{flex:0 0 auto;white-space:nowrap}
@@ -216,6 +239,31 @@ select:disabled{appearance:none;-webkit-appearance:none;background-image:none;op
   .song-step-nav .step-lbl{display:none}
   .song-step-nav button{min-width:42px;padding:7px 10px 8px}
   .song-step-nav .ico{width:18px;height:18px}
+  .svc-ed-row{padding:8px 2px;gap:6px}
+  .svc-ed-title{font-size:13px;line-height:1.35}
+  .svc-ed-actions{gap:5px}
+  .kd.svc-key-dd{margin-left:0!important}
+  .kd.svc-key-dd button.kb{min-width:54px;gap:4px;padding:6px 7px 7px}
+  .svc-ed-lbl{display:none}
+  #app button.svc-ed-replace{
+    width:34px;height:34px;padding:0!important;
+    border-radius:50%!important;
+  }
+  #app button.svc-ed-del{
+    width:34px;height:34px;padding:0!important;
+    border-radius:50%!important;
+    background-color:$red!important;
+    border-color:$red!important;
+    color:#fff!important;
+    box-shadow:none!important;
+  }
+  #app button.svc-ed-del:not(:disabled):hover,
+  #app button.svc-ed-del:not(:disabled):active{
+    background-color:rgba(198,40,40,.82)!important;
+    border-color:$red!important;
+    color:#fff!important;
+  }
+  .svc-ed-replace .ico,.svc-ed-del .ico{width:16px;height:16px}
 }
 .svt{--fill:color-mix(in srgb,color-mix(in srgb,var(--acc) 14%,var(--bg)) 30%,transparent)}
 .svt tr:nth-child(even) td{background:var(--fill)}

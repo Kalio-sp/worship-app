@@ -13,6 +13,8 @@ export function SongsPage() {
     setSearchQuery,
     openFolder,
     setOpenFolder,
+    serviceListDraft,
+    setServiceListDraft,
   } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
@@ -113,9 +115,33 @@ export function SongsPage() {
     </div>
   );
 
+  const isReplaceMode = Boolean(serviceListDraft && serviceListDraft.replaceIdx !== null);
+  const replacingSong =
+    isReplaceMode && serviceListDraft
+      ? serviceListDraft.songs[serviceListDraft.replaceIdx!] || null
+      : null;
+
   return (
     <div>
-      <div className="row" style={{ justifyContent: 'space-between' }}>
+      {isReplaceMode && serviceListDraft && (
+        <div className="replace-banner">
+          <span style={{ fontSize: 14 }}>
+            Выберите песню на замену{replacingSong ? `: «${replacingSong.title}»` : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              const targetSvcId = serviceListDraft.serviceId;
+              setServiceListDraft((prev) => (prev ? { ...prev, replaceIdx: null } : null));
+              navigate(`/services/${targetSvcId}/songs`);
+            }}
+          >
+            Отмена
+          </button>
+        </div>
+      )}
+
+      <div className="row" style={{ justifyContent: 'space-between', marginTop: isReplaceMode ? 12 : 0 }}>
         <h2 className="pg">
           Список песен{' '}
           <span className="cnt" id="cnt">

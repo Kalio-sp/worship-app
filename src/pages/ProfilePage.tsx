@@ -285,8 +285,9 @@ export function ProfilePage() {
 
   const handleSaveStruct = async () => {
     if (!isAdmin) return;
-    const st = splitLines(structText);
+    const st = splitLines(structText).filter((x) => x.toUpperCase() !== 'ФАЙЛ');
     if (!st.length) return;
+    setStructText(st.join('\n'));
     await writeDoc('set', 'lists', 'main', { ...lists, struct: st });
     setStructMsg('Сохранено');
   };

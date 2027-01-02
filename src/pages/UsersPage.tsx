@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { ApiError } from '../api/client';
+import { ApiError, apiClient } from '../api/client';
 import { Dropdown } from '../components/Dropdown';
 import { Modal } from '../components/Modal';
 import { useApp } from '../context/AppContext';
@@ -366,6 +366,36 @@ export function UsersPage() {
   const [sortKey, setSortKey] = useState<'id' | 'name'>('id');
   const [sortDir, setSortDir] = useState<1 | -1>(1);
   const [modalState, setModalState] = useState<UserModalState>(null);
+  const [passwordsByEmail, setPasswordsByEmail] = useState<Record<string, string>>({});
+  const [pwLoading, setPwLoading] = useState(false);
+
+  const isAdmin = me?.role === 'admin';
+  const viewMemberId = modalState?.kind === 'view' ? modalState.id : null;
+
+  useEffect(() => {
+    if (!isAdmin || !viewMemberId) return;
+    let cancelled = false;
+    setPwLoading(true);
+    apiClient
+      .exportUsers()
+      .then(({ rows }) => {
+        if (cancelled) return;
+        const map: Record<string, string> = {};
+        for (const r of rows) {
+          if (r.email) map[r.email.toLowerCase()] = r.password || '';
+        }
+        setPasswordsByEmail(map);
+      })
+      .catch(() => {
+        /* ignore */
+      })
+      .finally(() => {
+        if (!cancelled) setPwLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin, viewMemberId]);
 
   if (!isManager(me)) {
     return <Navigate to="/songs" replace />;
@@ -573,6 +603,17 @@ export function UsersPage() {
           {[
             ['ID', activeMember.uid],
             ['ФИО', activeMember.name],
+            ...(isAdmin
+              ? [
+                  ['Логин', activeMember.email],
+                  [
+                    'Пароль',
+                    pwLoading
+                      ? 'Загрузка…'
+                      : passwordsByEmail[(activeMember.email || '').toLowerCase()] || '—',
+                  ],
+                ]
+              : []),
             ['Город', activeMember.city],
             ['Церковь', activeMember.church],
             ['Роль', rolesText(activeMember)],

@@ -22,6 +22,19 @@ export interface PickSongState {
   key: string;
 }
 
+export interface DraftServiceSong {
+  _uid: string;
+  id: string;
+  title: string;
+  key: string;
+}
+
+export interface ServiceListDraftState {
+  serviceId: string;
+  songs: DraftServiceSong[];
+  replaceIdx: number | null;
+}
+
 interface AppContextValue {
   ready: boolean;
   me: Member | null;
@@ -39,6 +52,8 @@ interface AppContextValue {
   pickSong: PickSongState | null;
   openPickSong: (songId: string, key: string) => void;
   closePickSong: () => void;
+  serviceListDraft: ServiceListDraftState | null;
+  setServiceListDraft: React.Dispatch<React.SetStateAction<ServiceListDraftState | null>>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refresh: (force?: boolean) => Promise<void>;
@@ -70,6 +85,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [openFolder, setOpenFolder] = useState<string | null>(null);
   const [notice, setNotice] = useState<NoticeModalState | null>(null);
   const [pickSong, setPickSong] = useState<PickSongState | null>(null);
+  const [serviceListDraft, setServiceListDraft] = useState<ServiceListDraftState | null>(null);
 
   const revRef = useRef<number>(-1);
   const meIdRef = useRef<string | null>(null);
@@ -109,6 +125,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setServices([]);
     setLists(EMPTY_LISTS);
     setPickSong(null);
+    setServiceListDraft(null);
   }, []);
 
   const doRefresh = useCallback(
@@ -261,6 +278,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       pickSong,
       openPickSong,
       closePickSong,
+      serviceListDraft,
+      setServiceListDraft,
       login,
       logout,
       refresh,
@@ -285,6 +304,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       pickSong,
       openPickSong,
       closePickSong,
+      serviceListDraft,
+      setServiceListDraft,
       login,
       logout,
       refresh,
